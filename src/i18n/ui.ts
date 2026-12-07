@@ -272,10 +272,12 @@ export const ui = {
       "Creo que el software debe ser tan agradable de leer como de usar. Mi enfoque prioriza claridad, rendimiento y mantenibilidad a largo plazo.",
 
     about_page_method_1_title: "Rendimiento primero",
-    // Measured with Lighthouse 12 on production (ernestonunez.dev/es/), median
-    // of 3 runs per device, 2026-12-07. Re-measure before changing these numbers.
+    // Measured with Lighthouse 12 on production (ernestonunez.dev/es/) after the
+    // dark-theme/hero round, 3 runs per device, 2026-12-07: mobile performance
+    // 99/95/100 (median 99), desktop 100; other categories 100. Re-measure
+    // before changing these numbers.
     about_page_performance_claim:
-      "Optimizo la ruta crítica de renderizado: este sitio obtiene 100 en rendimiento, accesibilidad, buenas prácticas y SEO en Lighthouse, en móvil y escritorio.",
+      "Optimizo la ruta crítica de renderizado: en Lighthouse este sitio obtiene 100 en accesibilidad, buenas prácticas y SEO, y 99–100 en rendimiento (100 en escritorio).",
 
     about_page_method_2_title: "Diseño escalable",
     about_page_method_2_description:
@@ -595,10 +597,12 @@ export const ui = {
       "I believe software should be as delightful to read as it is to use. My approach centers on clarity, performance, and long-term maintainability.",
 
     about_page_method_1_title: "Performance first",
-    // Measured with Lighthouse 12 on production (ernestonunez.dev/es/), median
-    // of 3 runs per device, 2026-12-07. Re-measure before changing these numbers.
+    // Measured with Lighthouse 12 on production (ernestonunez.dev/es/) after the
+    // dark-theme/hero round, 3 runs per device, 2026-12-07: mobile performance
+    // 99/95/100 (median 99), desktop 100; other categories 100. Re-measure
+    // before changing these numbers.
     about_page_performance_claim:
-      "Optimizing the critical rendering path: this site scores 100 for performance, accessibility, best practices and SEO in Lighthouse, on mobile and desktop.",
+      "Optimizing the critical rendering path: in Lighthouse this site scores 100 for accessibility, best practices and SEO, and 99–100 for performance (100 on desktop).",
 
     about_page_method_2_title: "Scalable design",
     about_page_method_2_description:
