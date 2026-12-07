@@ -49,11 +49,12 @@ const contactHref = `/${lang}/#contact`;
         <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
         <span class="menu-label">{t("nav_menu")}</span>
       </summary>
+      <div class="menu-scrim" aria-hidden="true"></div>
       <div class="mobile-panel">
         <nav aria-label={t("nav_main_label")}>
           <ul>
-            {links.map((link) => (
-              <li>
+            {links.map((link, i) => (
+              <li class="menu-item" style={`--i:${i}`}>
                 <a href={link.href} class="mobile-link" aria-current={link.current ? "page" : undefined}>
                   {link.label}
                   <Icon name="arrow-right" />
@@ -62,10 +63,10 @@ const contactHref = `/${lang}/#contact`;
             ))}
           </ul>
         </nav>
-        <div class="mobile-prefs">
+        <div class="mobile-prefs menu-item" style={`--i:${links.length}`}>
           <Preferences variant="full" />
         </div>
-        <a href={contactHref} class="btn btn-primary mobile-cta">{t("nav_contact")}</a>
+        <a href={contactHref} class="btn btn-primary mobile-cta menu-item" style={`--i:${links.length + 1}`}>{t("nav_contact")}</a>
       </div>
     </details>
   </div>
@@ -245,14 +246,76 @@ const contactHref = `/${lang}/#contact`;
     transform-origin: top center;
   }
 
+  /* Open: the page dims, the panel unrolls from under the header and its
+     rows arrive top to bottom. Close (JS adds .is-closing): faster, no
+     stagger — exits are quicker than entrances. Without JS the native
+     <details> still opens (with the entrance) and closes instantly. */
+  .menu-scrim {
+    position: fixed;
+    inset: 4rem 0 0;
+    background: rgb(5 14 24 / 0.45);
+    animation: scrim-in var(--dur-slow) var(--ease-out);
+  }
+
   .nav-mobile[open] .mobile-panel {
-    animation: panel-in var(--dur-base) var(--ease-out);
+    animation: panel-in var(--dur-slow) var(--ease-out);
+  }
+
+  .nav-mobile[open] .menu-item {
+    animation: item-in var(--dur-slow) var(--ease-out) both;
+    animation-delay: calc(60ms + var(--i) * 40ms);
+  }
+
+  .nav-mobile.is-closing .mobile-panel {
+    animation: panel-out var(--dur-fast) cubic-bezier(0.4, 0, 1, 1) forwards;
+  }
+
+  .nav-mobile.is-closing .menu-scrim {
+    animation: scrim-out var(--dur-fast) ease-in forwards;
+  }
+
+  .nav-mobile.is-closing .menu-item {
+    animation: none;
   }
 
   @keyframes panel-in {
     from {
+      clip-path: inset(0 0 100% 0);
+      transform: translateY(-12px);
+    }
+    to {
+      clip-path: inset(0 0 -2rem 0);
+      transform: none;
+    }
+  }
+
+  @keyframes panel-out {
+    from {
+      clip-path: inset(0 0 -2rem 0);
+      opacity: 1;
+    }
+    to {
+      clip-path: inset(0 0 100% 0);
+      opacity: 0.6;
+    }
+  }
+
+  @keyframes item-in {
+    from {
       opacity: 0;
-      transform: translateY(-8px);
+      transform: translateY(-10px);
+    }
+  }
+
+  @keyframes scrim-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes scrim-out {
+    to {
+      opacity: 0;
     }
   }
 
@@ -294,20 +357,45 @@ const contactHref = `/${lang}/#contact`;
 </style>
 
 <script>
+  // Animated close for the native <details> menu: mark it closing, let the
+  // exit animation play, then actually close. Falls back to a timer in case
+  // animationend never fires (e.g. the panel is not rendered).
+  function closeMenu(menu: HTMLDetailsElement, refocus = false) {
+    if (!menu.open || menu.classList.contains("is-closing")) return;
+    const panel = menu.querySelector<HTMLElement>(".mobile-panel");
+    let done = false;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      menu.classList.remove("is-closing");
+      menu.open = false;
+      if (refocus) menu.querySelector("summary")?.focus();
+    };
+    menu.classList.add("is-closing");
+    panel?.addEventListener("animationend", finish, { once: true });
+    window.setTimeout(finish, 260);
+  }
+
   // Runs after every page load, including client-side navigations
   // (ClientRouter), since the header is re-rendered on each page.
   document.addEventListener("astro:page-load", () => {
     const menu = document.querySelector<HTMLDetailsElement>(".nav-mobile");
-    menu?.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => (menu.open = false)));
+    if (!menu) return;
+    menu.querySelector("summary")?.addEventListener("click", (event) => {
+      if (menu.open) {
+        event.preventDefault();
+        closeMenu(menu);
+      }
+    });
+    menu.querySelector(".menu-scrim")?.addEventListener("click", () => closeMenu(menu));
+    // Links navigate away: close at once so the next page starts clean.
+    menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => (menu.open = false)));
   });
 
   // One document-level listener (module scripts run once), always acting
   // on whichever header is currently in the page.
   document.addEventListener("keydown", (event) => {
     const menu = document.querySelector<HTMLDetailsElement>(".nav-mobile");
-    if (event.key === "Escape" && menu?.open) {
-      menu.open = false;
-      menu.querySelector("summary")?.focus();
-    }
+    if (event.key === "Escape" && menu?.open) closeMenu(menu, true);
   });
 </script>
