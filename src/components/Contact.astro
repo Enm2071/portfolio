@@ -176,6 +176,7 @@ const t = useTranslations(lang);
   }
 
   .channels li {
+    position: relative;
     display: grid;
     grid-template-columns: 1.25rem 5.5rem minmax(0, 1fr);
     align-items: center;
@@ -207,6 +208,24 @@ const t = useTranslations(lang);
   a.channel-value {
     text-decoration: underline;
     text-decoration-color: rgb(255 255 255 / 0.35);
+  }
+
+  /* The whole row (52px tall) is the link's hit area, not just its text.
+     The visual stays the same; focus outlines the row. */
+  a.channel-value::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  a.channel-value:focus-visible {
+    outline: none;
+  }
+
+  a.channel-value:focus-visible::after {
+    outline: 2px solid var(--on-field-accent);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
   }
 
   @media (hover: hover) and (pointer: fine) {

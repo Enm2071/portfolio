@@ -8,11 +8,13 @@ import Icon from "./Icon.astro";
 import { alternateLangPath, getLangFromUrl, useTranslations } from "../i18n/utils";
 
 interface Props {
-  /** "compact": header (codes + icons); "full": mobile menu (labels). */
+  /** "compact": header/footer (codes + icons); "full": mobile menu (labels). */
   variant?: "compact" | "full";
+  /** Render only the language switch (footer). */
+  only?: "language";
 }
 
-const { variant = "compact" } = Astro.props;
+const { variant = "compact", only } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const alt = alternateLangPath(Astro.url);
@@ -54,7 +56,7 @@ const full = variant === "full";
     </nav>
   </div>
 
-  <div class="pref">
+  {!only && <div class="pref">
     {full && <span class="pref-label" id={`theme-label-${variant}`}>{t("pref_theme")}</span>}
     <div
       class="seg seg-theme"
@@ -78,7 +80,7 @@ const full = variant === "full";
         </button>
       ))}
     </div>
-  </div>
+  </div>}
 </div>
 
 <style>
@@ -100,8 +102,12 @@ const full = variant === "full";
     gap: var(--s-3);
   }
 
+  /* menu rows: label above a full-width control, so "Claro | Sistema |
+     Oscuro" gets equal, roomy segments even at 360px */
   .prefs--full .pref {
-    justify-content: space-between;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--s-2);
   }
 
   .pref-label {
@@ -155,15 +161,44 @@ const full = variant === "full";
   }
 
   .prefs--full .seg-item {
-    min-height: 2.5rem;
+    min-height: 2.75rem;
     padding: 0 var(--s-3);
     font-size: var(--text-sm);
     letter-spacing: 0;
   }
 
+  /* touch screens: every segment is a 44px target */
+  @media (pointer: coarse) {
+    .seg-item {
+      min-width: 2.75rem;
+      min-height: 2.75rem;
+    }
+  }
+
   @media (hover: hover) and (pointer: fine) {
     .seg-item:hover {
       color: var(--text);
+    }
+  }
+
+  /* on a navy field (footer) */
+  :global(.on-field) .seg {
+    background: rgb(255 255 255 / 0.08);
+  }
+
+  :global(.on-field) .seg-item {
+    color: var(--on-field-muted);
+  }
+
+  :global(.on-field) .seg-lang .seg-item[aria-current="true"] {
+    background: rgb(255 255 255 / 0.16);
+    box-shadow: none;
+    color: var(--on-field);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    :global(.on-field) .seg-item:hover {
+      color: var(--on-field);
     }
   }
 

@@ -1,10 +1,10 @@
 ---
 import Logo from "./Logo.astro";
-import { alternateLangPath, getLangFromUrl, useTranslations } from "../i18n/utils";
+import Preferences from "./Preferences.astro";
+import { getLangFromUrl, useTranslations } from "../i18n/utils";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
-const alt = alternateLangPath(Astro.url);
 const year = new Date().getFullYear();
 ---
 
@@ -25,16 +25,14 @@ const year = new Date().getFullYear();
             LinkedIn<span class="visually-hidden"> {t("new_tab")}</span>
           </a>
         </li>
-        <li>
-          <a class="text-link" href={alt.href} hreflang={alt.lang} lang={alt.lang}>
-            {alt.lang === "en" ? "English" : "Español"}
-          </a>
-        </li>
       </ul>
     </nav>
   </div>
   <div class="wrap">
-    <p class="footer-legal">© {year} Ernesto Núñez Marrero. {t("footer_rights")}</p>
+    <div class="footer-legal">
+      <p>© {year} Ernesto Núñez Marrero. {t("footer_rights")}</p>
+      <Preferences only="language" />
+    </div>
   </div>
 </footer>
 
@@ -64,15 +62,32 @@ const year = new Date().getFullYear();
     max-width: 24rem;
   }
 
+  /* 2 x 2 on phones (no lone link wrapping onto its own row), one row
+     from 600px. Each link is a 44px-tall target (.text-link). */
   .footer-links {
-    display: flex;
-    flex-wrap: wrap;
-    column-gap: var(--s-5);
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    column-gap: var(--s-7);
     list-style: none;
     padding: 0;
   }
 
+  @media (min-width: 600px) {
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: var(--s-5);
+    }
+  }
+
+  /* copyright on the left, the language switch (same control as the
+     header) on the right; they stack on narrow phones */
   .footer-legal {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-4);
     padding-top: var(--s-5);
     border-top: 1px solid var(--on-field-line);
     color: var(--on-field-muted);

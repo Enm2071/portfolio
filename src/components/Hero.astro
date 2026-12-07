@@ -217,7 +217,7 @@ const core: { id: LayerId; tags: string[] }[] = [
     position: absolute;
     left: -3.5rem;
     bottom: -2rem;
-    width: 17.5rem;
+    width: 19rem;
     padding: var(--s-4);
     border-radius: var(--radius);
     background: var(--field);
@@ -257,7 +257,7 @@ const core: { id: LayerId; tags: string[] }[] = [
   .stack-layer {
     position: relative;
     display: grid;
-    grid-template-columns: 4.25rem minmax(0, 1fr);
+    grid-template-columns: 4.75rem minmax(0, 1fr);
     align-items: center;
     gap: var(--s-2);
   }
@@ -276,7 +276,7 @@ const core: { id: LayerId; tags: string[] }[] = [
   }
 
   .stack-label {
-    font-size: 0.75rem;
+    font-size: var(--text-xs);
     font-weight: var(--w-ui);
     color: var(--on-field-muted);
   }
@@ -289,7 +289,7 @@ const core: { id: LayerId; tags: string[] }[] = [
 
   .stack-node {
     padding: 0.2rem 0.45rem;
-    font-size: 0.75rem;
+    font-size: var(--text-xs);
     font-weight: var(--w-ui);
     line-height: 1.25;
     white-space: nowrap;
@@ -306,56 +306,56 @@ const core: { id: LayerId; tags: string[] }[] = [
 
   /* Phones and tablets: portrait and stack card sit side by side above
      the name, the card overlapping the portrait's right edge. */
+  /* Phones and tablets: text first, so the first screen carries the
+     name, role and primary action; the portrait and its stack card follow
+     the buttons as one block, the card overlapping the portrait's lower
+     edge at full readable size. */
   @media (max-width: 959px) {
     .hero-visual {
-      --photo-w: min(50%, 16rem);
-      order: -1;
       justify-self: stretch;
       width: 100%;
-      padding-bottom: var(--s-3);
+      max-width: 34rem;
     }
 
     .photo {
-      width: var(--photo-w);
-      aspect-ratio: 1;
-      object-position: 45% 20%;
+      aspect-ratio: 16 / 10;
+      object-position: 45% 22%;
     }
 
     .stack-card {
-      left: calc(var(--photo-w) - 2.5rem);
-      bottom: 0;
-      width: min(calc(100% - var(--photo-w) + 2.5rem), 17.5rem);
-      padding: var(--s-3);
-    }
-
-    .stack-card-title {
-      margin-bottom: var(--s-2);
-    }
-
-    .stack-layers {
-      gap: 0.375rem;
+      position: relative;
+      left: auto;
+      bottom: auto;
+      width: auto;
+      margin: -2.5rem var(--s-4) 0;
     }
 
     .stack-layer {
-      grid-template-columns: 2.9rem minmax(0, 1fr);
-      gap: 0.25rem;
-    }
-
-    .stack-label,
-    .stack-node {
-      font-size: 0.6875rem;
-    }
-
-    .stack-node {
-      padding: 0.15rem 0.35rem;
+      grid-template-columns: 4.75rem minmax(0, 1fr);
     }
   }
 
-  /* narrow phones: two tools per layer keeps the card as tall as the
-     portrait; the full list is in the stack section below */
+  /* small Androids (360px): keep each layer on one row */
+  @media (max-width: 380px) {
+    .stack-card {
+      margin-inline: var(--s-2);
+      padding: var(--s-3);
+    }
+
+    .stack-layer {
+      grid-template-columns: 3.75rem minmax(0, 1fr);
+    }
+  }
+
+  /* phones: tighter top and a slightly smaller lead keep the primary
+     action above the fold at 390x664 and 360x640 */
   @media (max-width: 599px) {
-    .stack-node:nth-child(n + 3) {
-      display: none;
+    .hero {
+      padding-top: var(--s-6);
+    }
+
+    .hero-lead {
+      font-size: clamp(var(--text-md), 0.9rem + 1vw, var(--text-lg));
     }
   }
 
