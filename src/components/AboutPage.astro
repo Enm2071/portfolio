@@ -1,658 +1,482 @@
 ---
+import { Image } from "astro:assets";
 import profileImage from "../assets/images/enm.jpeg";
-import PixelIcon from "./PixelIcon.astro";
+import Icon from "./Icon.astro";
 import { getLangFromUrl, useTranslations } from "../i18n/utils";
+import { experienceByRecency, companyName, formatMonth } from "../data/experience";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
+type Key = Parameters<typeof t>[0];
 
-const homeHref = `/${lang}/`;
-const contactHref = `/${lang}/#contact`;
+const roles = experienceByRecency.map((role) => ({
+  company: companyName(role, lang),
+  role: t(`${role.i18nKey}_role` as Key),
+  summary: t(`${role.i18nKey}_summary` as Key),
+  start: formatMonth(role.start, lang),
+  end: role.end ? formatMonth(role.end, lang) : t("about_page_present"),
+  startISO: role.start,
+  endISO: role.end,
+}));
+
+const journey = [1, 2, 3].map((n) => ({
+  title: t(`about_page_journey_${n}_title` as Key),
+  description: t(`about_page_journey_${n}_description` as Key),
+  tags: [1, 2, 3].map((i) => t(`about_page_journey_${n}_tag_${i}` as Key)),
+}));
+
+const interests = [1, 2, 3, 4, 5].map((n) => t(`about_page_interest_${n}` as Key));
 ---
 
-<div class="about">
-	<!-- Background blobs (match landing) -->
-	<div class="hero-bg" aria-hidden="true">
-		<div class="blob blob-right"></div>
-		<div class="blob blob-left"></div>
-	</div>
+<header class="wrap intro">
+  <div class="intro-copy">
+    <h1 class="intro-title">{t("about_page_hero_title")}</h1>
+    <p class="intro-lead">{t("about_page_hero_subtitle")}</p>
+    <div class="intro-actions">
+      <a class="btn btn-primary" href={`/${lang}/#contact`}>{t("about_page_cta_get_in_touch")}</a>
+      <a
+        class="btn btn-secondary"
+        href="/assets/Ernesto_Nuñez_Marrero_-_Full_Stack_Senior_Developer.pdf"
+        download="Ernesto_Nuñez_Marrero_CV.pdf"
+      >
+        <Icon name="download" />
+        {t("about_downloadCV")}
+      </a>
+    </div>
+  </div>
 
-	<header class="intro">
-		<div class="container">
-			<div class="intro-grid">
-				<div class="intro-left">
-					<h1 class="intro-title font-display">{t("about_page_hero_title")}</h1>
-					<p class="intro-subtitle">{t("about_page_hero_subtitle")}</p>
-				</div>
+  <figure class="intro-photo">
+    <Image
+      src={profileImage}
+      alt={t("profile_photo_alt")}
+      widths={[320, 480, 640]}
+      sizes="(min-width: 960px) 24rem, 80vw"
+      loading="eager"
+      class="photo"
+      transition:name="profile-photo"
+    />
+    <figcaption>
+      <Icon name="pin" />
+      <span><span class="visually-hidden">{t("about_page_based_in_label")}: </span>{t("about_page_based_in_value")}</span>
+    </figcaption>
+  </figure>
 
-				<div class="intro-right">
-					<div class="intro-card glass-card radius-lg">
-						<img
-							src={profileImage.src}
-							alt={t("profile_photo_alt")}
-							class="intro-img"
-							loading="eager"
-							transition:name="profile-photo"
-						/>
+  <div class="intro-body">
+    <p>{t("about_paragraph1")}</p>
+    <p>{t("about_paragraph2")}</p>
+  </div>
+</header>
 
-						<div class="intro-badge glass-card radius-md">
-							<p class="badge-label">{t("about_page_based_in_label")}</p>
-							<p class="badge-value">{t("about_page_based_in_value")}</p>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</header>
+<section class="band section" aria-labelledby="experience-title">
+  <div class="wrap split">
+    <h2 id="experience-title" class="section-title split-title">{t("about_page_experience_title")}</h2>
+    <div>
+      <ol class="timeline">
+        {roles.map((r) => (
+          <li class="entry">
+            <p class="entry-dates">
+              <time datetime={r.startISO}>{r.start}</time>
+              {" – "}
+              {r.endISO ? <time datetime={r.endISO}>{r.end}</time> : r.end}
+            </p>
+            <div class="entry-body">
+              <h3 class="entry-role">
+                {r.role}
+                <span class="entry-company">{r.company}</span>
+              </h3>
+              <p class="entry-summary">{r.summary}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
 
-	<section class="section">
-		<div class="container">
-			<div class="section-head">
-				<h2 class="section-title font-display">{t("about_page_journey_title")}</h2>
-				<div class="section-line" aria-hidden="true" />
-			</div>
+      <div class="education">
+        <h3 class="education-title">{t("about_page_education_title")}</h3>
+        <p>
+          {t("about_page_education_value")}
+          <span class="education-years">{t("about_page_education_years")}</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
 
-			<div class="journey-grid">
-				<article class="journey-card glass-card radius-lg">
-					<p class="journey-number font-display">01</p>
-					<h3 class="journey-title">{t("about_page_journey_1_title")}</h3>
-					<p class="journey-desc">{t("about_page_journey_1_description")}</p>
-					<ul class="journey-tags">
-						<li>{t("about_page_journey_1_tag_1")}</li>
-						<li>{t("about_page_journey_1_tag_2")}</li>
-						<li>{t("about_page_journey_1_tag_3")}</li>
-					</ul>
-				</article>
+<section class="section" aria-labelledby="journey-title">
+  <div class="wrap">
+    <h2 id="journey-title" class="section-title block-title">{t("about_page_journey_title")}</h2>
+    <ol class="journey">
+      {journey.map((step) => (
+        <li class="step">
+          <h3 class="step-title">{step.title}</h3>
+          <p class="step-text">{step.description}</p>
+          <ul class="step-tags">
+            {step.tags.map((tag) => (
+              <li>{tag}</li>
+            ))}
+          </ul>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
 
-				<article class="journey-card glass-card radius-lg">
-					<p class="journey-number font-display">02</p>
-					<h3 class="journey-title">{t("about_page_journey_2_title")}</h3>
-					<p class="journey-desc">{t("about_page_journey_2_description")}</p>
-					<ul class="journey-tags">
-						<li>{t("about_page_journey_2_tag_1")}</li>
-						<li>{t("about_page_journey_2_tag_2")}</li>
-						<li>{t("about_page_journey_2_tag_3")}</li>
-					</ul>
-				</article>
+<section class="band section" aria-labelledby="approach-title">
+  <div class="wrap split">
+    <div class="split-title">
+      <h2 id="approach-title" class="section-title">{t("about_page_philosophy_title")}</h2>
+    </div>
+    <div class="approach">
+      <p class="approach-lead">{t("about_page_philosophy_description")}</p>
+      <dl class="methods">
+        <div>
+          <dt>{t("about_page_method_1_title")}</dt>
+          <dd>{t("about_page_method_1_description")}</dd>
+        </div>
+        <div>
+          <dt>{t("about_page_method_2_title")}</dt>
+          <dd>{t("about_page_method_2_description")}</dd>
+        </div>
+        <div>
+          <dt>{t("about_page_core_methodology_title")}</dt>
+          <dd>
+            {t("about_page_core_badge_1")}, {t("about_page_core_badge_2")}, {t("about_page_core_badge_3")}
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>
 
-				<article class="journey-card glass-card radius-lg">
-					<p class="journey-number font-display">03</p>
-					<h3 class="journey-title">{t("about_page_journey_3_title")}</h3>
-					<p class="journey-desc">{t("about_page_journey_3_description")}</p>
-					<ul class="journey-tags">
-						<li>{t("about_page_journey_3_tag_1")}</li>
-						<li>{t("about_page_journey_3_tag_2")}</li>
-						<li>{t("about_page_journey_3_tag_3")}</li>
-					</ul>
-				</article>
-			</div>
-		</div>
-	</section>
+<section class="section" aria-labelledby="interests-title">
+  <div class="wrap split">
+    <h2 id="interests-title" class="section-title split-title">{t("about_page_interests_title")}</h2>
+    <ul class="interests">
+      {interests.map((item) => <li>{item}</li>)}
+    </ul>
+  </div>
+</section>
 
-	<section class="section">
-		<div class="container">
-			<div class="philo-grid">
-				<div class="philo-left">
-					<h2 class="section-title font-display">
-						{t("about_page_philosophy_title")}
-					</h2>
-					<p class="philo-desc">{t("about_page_philosophy_description")}</p>
-
-					<div class="method-grid">
-						<div class="method-card glass-card radius-lg">
-							<div class="method-icon" aria-hidden="true">
-								<PixelIcon name="waves" class="method-svg" />
-							</div>
-							<div>
-								<p class="method-title">{t("about_page_method_1_title")}</p>
-								<p class="method-text">{t("about_page_method_1_description")}</p>
-							</div>
-						</div>
-
-						<div class="method-card glass-card radius-lg">
-							<div class="method-icon" aria-hidden="true">
-								<PixelIcon name="code" class="method-svg" />
-							</div>
-							<div>
-								<p class="method-title">{t("about_page_method_2_title")}</p>
-								<p class="method-text">{t("about_page_method_2_description")}</p>
-							</div>
-						</div>
-					</div>
-				</div>
-
-				<div class="philo-right">
-					<div class="core-card glass-card radius-lg">
-						<div class="core-visual" aria-hidden="true" />
-						<div class="core-foot">
-							<p class="core-title font-display">
-								{t("about_page_core_methodology_title")}
-							</p>
-							<div class="core-badges">
-								<span class="core-badge">{t("about_page_core_badge_1")}</span>
-								<span class="core-badge">{t("about_page_core_badge_2")}</span>
-								<span class="core-badge">{t("about_page_core_badge_3")}</span>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<section class="section">
-		<div class="container">
-			<div class="section-head">
-				<h2 class="section-title font-display">{t("about_page_interests_title")}</h2>
-				<div class="section-line" aria-hidden="true" />
-			</div>
-
-			<div class="interests-grid">
-				<div class="interest-card glass-card radius-lg">
-					<PixelIcon name="gamepad" class="interest-icon" aria-hidden="true" />
-					<p class="interest-label">{t("about_page_interest_1")}</p>
-				</div>
-				<div class="interest-card glass-card radius-lg">
-					<PixelIcon name="code" class="interest-icon" aria-hidden="true" />
-					<p class="interest-label">{t("about_page_interest_2")}</p>
-				</div>
-				<div class="interest-card glass-card radius-lg">
-					<PixelIcon name="waves" class="interest-icon" aria-hidden="true" />
-					<p class="interest-label">{t("about_page_interest_3")}</p>
-				</div>
-				<div class="interest-card glass-card radius-lg">
-					<PixelIcon name="camera" class="interest-icon" aria-hidden="true" />
-					<p class="interest-label">{t("about_page_interest_4")}</p>
-				</div>
-				<div class="interest-card glass-card radius-lg">
-					<PixelIcon name="terminal" class="interest-icon" aria-hidden="true" />
-					<p class="interest-label">{t("about_page_interest_5")}</p>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<section class="cta">
-		<div class="container">
-			<div class="cta-card glass-card radius-lg">
-				<div class="cta-stars" aria-hidden="true" />
-				<h2 class="cta-title font-display">{t("about_page_cta_title")}</h2>
-				<div class="cta-actions">
-					<a class="btn-primary" href={contactHref}>{t("about_page_cta_get_in_touch")}</a>
-					<a class="btn-outline" href={homeHref}>{t("about_page_cta_back_home")}</a>
-				</div>
-			</div>
-		</div>
-	</section>
-</div>
+<section class="closing on-ink" aria-labelledby="closing-title">
+  <div class="wrap closing-inner">
+    <h2 id="closing-title" class="closing-title">{t("about_page_cta_title")}</h2>
+    <div class="closing-actions">
+      <a class="btn btn-primary" href={`/${lang}/#contact`}>{t("about_page_cta_get_in_touch")}</a>
+      <a class="btn btn-secondary" href={`/${lang}/`}>{t("about_page_cta_back_home")}</a>
+    </div>
+  </div>
+</section>
 
 <style>
-	.about {
-		position: relative;
-		overflow: hidden;
-	}
+  /* ---------- Intro ---------- */
+  .intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-7);
+    padding-block: clamp(var(--s-7), 7vw, var(--s-9)) var(--section);
+  }
 
-	.about .container {
-		max-width: 1240px;
-		margin: 0 auto;
-		padding: 0 1rem;
-		position: relative;
-		z-index: 10;
-	}
+  @media (min-width: 960px) {
+    .intro {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+      column-gap: var(--s-8);
+      row-gap: var(--s-8);
+      align-items: end;
+    }
+  }
 
-	.about .intro {
-		position: relative;
-		padding: 6.25rem 0 2.25rem;
-	}
+  .intro-title {
+    font-size: var(--text-display);
+    font-weight: 800;
+    font-stretch: 118%;
+    letter-spacing: -0.035em;
+    line-height: 0.95;
+    margin-bottom: var(--s-6);
+  }
 
-	.about .hero-bg {
-		position: absolute;
-		inset: 0;
-		z-index: 0;
-		pointer-events: none;
-	}
+  .intro-lead {
+    font-size: var(--text-lg);
+    line-height: 1.55;
+    color: var(--ink);
+    max-width: 38rem;
+    margin-bottom: var(--s-6);
+  }
 
-	.about .blob {
-		position: absolute;
-		border-radius: 999px;
-		filter: blur(80px);
-		opacity: 0.15;
-	}
+  .intro-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-3);
+  }
 
-	.about .blob-right {
-		top: 0;
-		right: 0;
-		width: 520px;
-		height: 520px;
-		background: hsl(var(--primary));
-		transform: translate(35%, -25%);
-	}
+  .intro-photo {
+    width: min(100%, 24rem);
+    justify-self: start;
+  }
 
-	.about .blob-left {
-		bottom: 0;
-		left: 0;
-		width: 440px;
-		height: 440px;
-		background: hsl(var(--purple));
-		transform: translate(-30%, 25%);
-	}
+  @media (min-width: 960px) {
+    .intro-photo {
+      justify-self: end;
+    }
+  }
 
-	.about .intro-grid {
-		display: grid;
-		/* See Hero.astro's .hero-grid comment: grid items default to
-		   min-width: auto, so without an explicit track size the mobile
-		   single column sizes itself to the heading's unwrapped intrinsic
-		   width instead of letting it wrap. */
-		grid-template-columns: minmax(0, 1fr);
-		gap: 1.75rem;
-		align-items: center;
-	}
+  .photo {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: 45% 30%;
+    border-radius: var(--radius);
+    background: var(--ink-2);
+  }
 
-	@media (min-width: 1024px) {
-		.about .intro-grid {
-			grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-			gap: 2.5rem;
-		}
-	}
+  .intro-photo figcaption {
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+    margin-top: var(--s-3);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--muted);
+  }
 
-	.about .intro-title {
-		white-space: pre-line;
-		font-size: 2.25rem;
-		line-height: 1.08;
-		margin: 0 0 0.9rem;
-		color: hsl(var(--foreground));
-		/* See Hero.astro's .hero-title comment: Press Start 2P (.font-display)
-		   renders words much wider than normal, so long words need to break. */
-		overflow-wrap: break-word;
-		word-break: break-word;
-	}
+  .intro-photo figcaption :global(svg) {
+    width: 1rem;
+    height: 1rem;
+    color: var(--teal);
+  }
 
-	@media (min-width: 768px) {
-		.about .intro-title {
-			font-size: 3.1rem;
-		}
-	}
+  .intro-body {
+    display: grid;
+    gap: var(--s-4);
+    max-width: 66ch;
+    color: var(--muted);
+  }
 
-	.about .intro-subtitle {
-		max-width: 70ch;
-		margin: 0;
-		color: hsl(var(--muted-foreground));
-		font-size: 0.95rem;
-		line-height: 1.7;
-	}
+  @media (min-width: 960px) {
+    .intro-body {
+      grid-column: 1 / -1;
+      padding-top: var(--s-6);
+      border-top: 1.5px solid var(--ink);
+      max-width: none;
+      grid-template-columns: minmax(0, 66ch);
+    }
+  }
 
-	.about .intro-card {
-		position: relative;
-		overflow: hidden;
-		border: 1px solid hsl(var(--border) / 0.7);
-	}
+  /* ---------- Shared section layout ---------- */
+  .band {
+    background: var(--surface);
+    border-block: 1px solid var(--line);
+  }
 
-	/* Darkens the bottom of the photo where the badge sits, regardless of
-	   how light/busy that part of the photo is -- same purpose as Hero's
-	   .img-overlay, which this card never had, so the badge below used to
-	   wash out against light clothing/backgrounds in the photo. */
-	.about .intro-card::after {
-		content: "";
-		position: absolute;
-		inset: 0;
-		z-index: 1;
-		background: linear-gradient(to top, hsl(var(--background) / 0.85) 0%, transparent 45%);
-		pointer-events: none;
-	}
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-6);
+  }
 
-	.about .intro-img {
-		display: block;
-		width: 100%;
-		height: 260px;
-		object-fit: contain;
-		background: hsl(var(--background));
-		filter: grayscale(0.15) contrast(1.05);
-	}
+  @media (min-width: 960px) {
+    .split {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+      gap: var(--s-8);
+      align-items: start;
+    }
 
-	@media (min-width: 1024px) {
-		.about .intro-img {
-			height: 280px;
-		}
-	}
+    .split-title {
+      position: sticky;
+      top: 6rem;
+    }
+  }
 
-	.about .intro-badge {
-		position: absolute;
-		left: 1rem;
-		right: 1rem;
-		bottom: 1rem;
-		z-index: 2;
-		padding: 0.9rem 1rem;
-		border: 1px solid hsl(var(--border) / 0.75);
-		/* Overrides glass-card's 50%-opacity background -- against a bright
-		   or busy part of the photo that wasn't nearly dark enough on its
-		   own to keep the text below legible. */
-		background: hsl(var(--background) / 0.85);
-	}
+  .block-title {
+    margin-bottom: var(--s-7);
+  }
 
-	.about .badge-label {
-		margin: 0;
-		font-size: 0.7rem;
-		letter-spacing: 0.1em;
-		color: hsl(var(--primary));
-	}
+  /* ---------- Experience ---------- */
+  .timeline {
+    list-style: none;
+    padding: 0;
+    border-top: 1.5px solid var(--ink);
+  }
 
-	.about .badge-value {
-		margin: 0.35rem 0 0;
-		font-size: 0.95rem;
-		color: hsl(var(--foreground));
-		font-weight: 600;
-	}
+  .entry {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-2);
+    padding-block: var(--s-5);
+    border-bottom: 1px solid var(--line);
+  }
 
-	.about .section {
-		padding: 2.5rem 0;
-	}
+  @media (min-width: 640px) {
+    .entry {
+      grid-template-columns: 10.5rem minmax(0, 1fr);
+      gap: var(--s-5);
+    }
+  }
 
-	.about .section-head {
-		display: flex;
-		align-items: center;
-		gap: 1rem;
-		margin-bottom: 1.5rem;
-	}
+  .entry-dates {
+    font-size: var(--text-sm);
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.5;
+    padding-top: 0.1rem;
+  }
 
-	.about .section-title {
-		margin: 0;
-		font-size: 1.05rem;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
-		color: hsl(var(--foreground));
-	}
+  .entry-role {
+    display: grid;
+    gap: var(--s-1);
+    font-size: var(--text-md);
+    font-stretch: 104%;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+    margin-bottom: var(--s-2);
+  }
 
-	.about .section-line {
-		height: 1px;
-		flex: 1;
-		background: hsl(var(--border));
-		opacity: 0.8;
-	}
+  .entry-company {
+    font-weight: 600;
+    font-stretch: 100%;
+    color: var(--teal);
+    letter-spacing: 0;
+  }
 
-	.about .journey-grid {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr);
-		gap: 1.25rem;
-	}
+  .entry-summary {
+    color: var(--muted);
+    font-size: var(--text-sm);
+    line-height: 1.55;
+    max-width: 60ch;
+  }
 
-	@media (min-width: 1024px) {
-		.about .journey-grid {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
-			gap: 1.5rem;
-		}
-	}
+  .education {
+    margin-top: var(--s-7);
+    display: grid;
+    gap: var(--s-2);
+  }
 
-	.about .journey-card {
-		padding: 1.5rem 1.4rem;
-		border: 1px solid hsl(var(--border) / 0.7);
-		min-height: 260px;
-	}
+  .education-title {
+    font-size: var(--text-lg);
+  }
 
-	.about .journey-number {
-		margin: 0 0 0.75rem;
-		font-size: 0.9rem;
-		color: hsl(var(--muted-foreground));
-	}
+  .education p {
+    color: var(--muted);
+  }
 
-	.about .journey-title {
-		margin: 0 0 0.75rem;
-		font-size: 1.05rem;
-		color: hsl(var(--foreground));
-		font-weight: 700;
-	}
+  .education-years {
+    display: block;
+    font-size: var(--text-sm);
+    font-variant-numeric: tabular-nums;
+  }
 
-	.about .journey-desc {
-		margin: 0 0 1.25rem;
-		color: hsl(var(--muted-foreground));
-		line-height: 1.7;
-		font-size: 0.95rem;
-	}
+  /* ---------- Journey ---------- */
+  .journey {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-6);
+    list-style: none;
+    padding: 0;
+  }
 
-	.about .journey-tags {
-		list-style: none;
-		padding: 0;
-		margin: 0;
-		display: grid;
-		gap: 0.35rem;
-		color: hsl(var(--muted-foreground));
-		font-size: 0.8rem;
-	}
+  @media (min-width: 820px) {
+    .journey {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
 
-	.about .journey-tags li::before {
-		content: "+ ";
-		color: hsl(var(--primary));
-	}
+  .step {
+    padding-top: var(--s-4);
+    border-top: 1.5px solid var(--ink);
+  }
 
-	.about .philo-grid {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr);
-		gap: 1.75rem;
-		align-items: start;
-	}
+  .step-title {
+    font-size: var(--text-lg);
+    margin-bottom: var(--s-3);
+  }
 
-	@media (min-width: 1024px) {
-		.about .philo-grid {
-			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-			gap: 2rem;
-		}
-	}
+  .step-text {
+    color: var(--muted);
+    font-size: var(--text-sm);
+    line-height: 1.6;
+    margin-bottom: var(--s-4);
+  }
 
-	.about .philo-desc {
-		margin: 0.75rem 0 1.5rem;
-		color: hsl(var(--muted-foreground));
-		line-height: 1.7;
-		max-width: 58ch;
-	}
+  .step-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-1) var(--s-4);
+    list-style: none;
+    padding: 0;
+    font-size: var(--text-sm);
+    font-weight: 600;
+  }
 
-	.about .method-grid {
-		display: grid;
-		gap: 1rem;
-	}
+  /* ---------- Approach ---------- */
+  .approach-lead {
+    font-size: var(--text-xl);
+    font-stretch: 104%;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    margin-bottom: var(--s-6);
+    max-width: 34ch;
+  }
 
-	.about .method-card {
-		display: grid;
-		grid-template-columns: 48px 1fr;
-		gap: 0.9rem;
-		align-items: start;
-		padding: 1rem;
-		border: 1px solid hsl(var(--border) / 0.7);
-	}
+  .methods {
+    border-top: 1.5px solid var(--ink);
+  }
 
-	.about .method-icon {
-		width: 42px;
-		height: 42px;
-		display: grid;
-		place-items: center;
-		border-radius: var(--radius-md);
-		background: hsl(var(--muted) / 0.45);
-		border: 1px solid hsl(var(--border) / 0.7);
-	}
+  .methods > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-1);
+    padding-block: var(--s-4);
+    border-bottom: 1px solid var(--line);
+  }
 
-	.about .method-svg {
-		width: 18px;
-		height: 18px;
-		color: hsl(var(--foreground));
-		opacity: 0.9;
-	}
+  @media (min-width: 640px) {
+    .methods > div {
+      grid-template-columns: 12rem minmax(0, 1fr);
+      gap: var(--s-5);
+    }
+  }
 
-	.about .method-title {
-		margin: 0;
-		font-weight: 700;
-		color: hsl(var(--foreground));
-		font-size: 0.95rem;
-	}
+  .methods dt {
+    font-weight: 700;
+  }
 
-	.about .method-text {
-		margin: 0.25rem 0 0;
-		color: hsl(var(--muted-foreground));
-		line-height: 1.6;
-		font-size: 0.85rem;
-	}
+  .methods dd {
+    color: var(--muted);
+  }
 
-	.about .core-card {
-		position: relative;
-		overflow: hidden;
-		border: 1px solid hsl(var(--border) / 0.7);
-		min-height: 280px;
-	}
+  /* ---------- Interests ---------- */
+  .interests {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-3) var(--s-6);
+    list-style: none;
+    padding: 0;
+    font-size: var(--text-xl);
+    font-stretch: 108%;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
 
-	.about .core-visual {
-		position: absolute;
-		inset: 0;
-		background:
-			radial-gradient(ellipse at 20% 30%, hsl(var(--primary) / 0.2), transparent 60%),
-			radial-gradient(ellipse at 80% 65%, hsl(var(--primary) / 0.14), transparent 55%),
-			repeating-radial-gradient(
-				circle at 60% 40%,
-				hsl(var(--border) / 0.7),
-				hsl(var(--border) / 0.7) 1px,
-				transparent 1px,
-				transparent 10px
-			);
-		opacity: 0.75;
-	}
+  /* ---------- Closing ---------- */
+  .closing {
+    padding-block: var(--section);
+  }
 
-	.about .core-foot {
-		position: absolute;
-		left: 1.25rem;
-		right: 1.25rem;
-		bottom: 1.15rem;
-		z-index: 1;
-	}
+  .closing-inner {
+    display: grid;
+    gap: var(--s-6);
+    justify-items: start;
+  }
 
-	.about .core-title {
-		margin: 0 0 0.65rem;
-		font-size: 0.8rem;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
-		color: hsl(var(--foreground));
-	}
+  .closing-title {
+    font-size: var(--text-3xl);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    max-width: 18ch;
+  }
 
-	.about .core-badges {
-		display: flex;
-		gap: 0.5rem;
-		flex-wrap: wrap;
-	}
-
-	.about .core-badge {
-		display: inline-flex;
-		align-items: center;
-		padding: 0.3rem 0.5rem;
-		border-radius: var(--radius-sm);
-		border: 1px solid hsl(var(--border) / 0.8);
-		background: hsl(var(--background) / 0.35);
-		color: hsl(var(--foreground));
-		font-size: 0.7rem;
-		letter-spacing: 0.08em;
-	}
-
-	.about .interests-grid {
-		display: grid;
-		grid-template-columns: repeat(2, 1fr);
-		gap: 0.9rem;
-	}
-
-	@media (min-width: 640px) {
-		.about .interests-grid {
-			grid-template-columns: repeat(3, 1fr);
-		}
-	}
-
-	@media (min-width: 1024px) {
-		.about .interests-grid {
-			grid-template-columns: repeat(5, 1fr);
-			gap: 1rem;
-		}
-	}
-
-	.about .interest-card {
-		display: grid;
-		place-items: center;
-		gap: 0.8rem;
-		padding: 1.6rem 1rem;
-		border: 1px solid hsl(var(--border) / 0.7);
-		text-align: center;
-		min-height: 140px;
-	}
-
-	.about .interest-icon {
-		width: 22px;
-		height: 22px;
-		color: hsl(var(--muted-foreground));
-	}
-
-	.about .interest-label {
-		margin: 0;
-		font-size: 0.7rem;
-		letter-spacing: 0.1em;
-		color: hsl(var(--foreground));
-		text-transform: uppercase;
-	}
-
-	.about .cta {
-		padding: 2.25rem 0 3.25rem;
-	}
-
-	.about .cta-card {
-		position: relative;
-		overflow: hidden;
-		border: 1px solid hsl(var(--border) / 0.7);
-		padding: 2.25rem 1.5rem;
-		text-align: center;
-	}
-
-	.about .cta-stars {
-		position: absolute;
-		inset: 0;
-		background:
-			radial-gradient(hsl(var(--border) / 0.7) 1px, transparent 1px),
-			radial-gradient(hsl(var(--border) / 0.45) 1px, transparent 1px);
-		background-size: 26px 26px, 42px 42px;
-		background-position: 0 0, 12px 16px;
-		opacity: 0.25;
-		pointer-events: none;
-	}
-
-	.about .cta-title {
-		position: relative;
-		margin: 0 0 1.35rem;
-		font-size: 1.4rem;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
-		color: hsl(var(--foreground));
-	}
-
-	.about .cta-actions {
-		position: relative;
-		display: flex;
-		justify-content: center;
-		gap: 0.75rem;
-		flex-wrap: wrap;
-	}
-
-	.about .btn-primary,
-	.about .btn-outline {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		gap: 0.5rem;
-		padding: 0.75rem 1rem;
-		border-radius: var(--radius-md);
-		text-decoration: none;
-		font-weight: 700;
-		font-size: 0.85rem;
-		letter-spacing: 0.06em;
-	}
-
-	.about .btn-primary {
-		background: hsl(var(--primary));
-		color: hsl(var(--primary-foreground));
-		border: 1px solid hsl(var(--primary) / 0.85);
-	}
-
-	.about .btn-outline {
-		background: transparent;
-		color: hsl(var(--foreground));
-		border: 1px solid hsl(var(--border));
-	}
+  .closing-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-3);
+  }
 </style>

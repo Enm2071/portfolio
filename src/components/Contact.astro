@@ -1,406 +1,307 @@
 ---
-import PixelIcon from "./PixelIcon.astro";
+import Icon from "./Icon.astro";
 import { getLangFromUrl, useTranslations } from "../i18n/utils";
-import type { AstroGlobal } from "astro";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 ---
 
-<section id="contact" class="contact-section">
-  <!-- Background decorations -->
-  <div class="decor decor-left"></div>
-  <div class="decor decor-right"></div>
-  <div class="contact-container">
-    <div class="contact-grid">
-      <!-- LEFT -->
-      <div class="contact-text reveal-left">
-        <h2 class="contact-title" set:html={t("contact_title")} />
+<section id="contact" class="contact on-ink section" aria-labelledby="contact-title">
+  <div class="wrap contact-grid">
+    <div class="contact-copy">
+      <h2 id="contact-title" class="contact-title">{t("contact_title")}</h2>
+      <p class="contact-intro">{t("contact_description")}</p>
 
-        <p class="contact-description">{t("contact_description")}</p>
-
-        <div class="contact-info">
-          <div class="info-row">
-            <div class="info-icon"><PixelIcon name="mail" class="icon-sm" /></div>
-            <div>
-              <p class="info-label">{t("contact_emailLabel")}</p>
-              <a href={"mailto:" + t("contact_emailValue")} class="info-value">
-                {t("contact_emailValue")}
-              </a>
-            </div>
-          </div>
-
-          <div class="info-row">
-            <div class="info-icon"><PixelIcon name="phone" class="icon-sm" /></div>
-            <div>
-              <p class="info-label">{t("contact_phoneLabel")}</p>
-              <a href={"tel:" + t("contact_phoneValue")} class="info-value">
-                {t("contact_phoneValue")}
-              </a>
-            </div>
-          </div>
-
-          <div class="info-row">
-            <div class="info-icon"><PixelIcon name="map-pin" class="icon-sm" /></div>
-            <div>
-              <p class="info-label">{t("contact_locationLabel")}</p>
-              <p class="info-value">{t("contact_locationValue")}</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- FORM -->
-      <div class="contact-form reveal-right">
-        <div class="form-card">
-          <form
-            id="contact-form"
-            class="form-content"
-            data-msg-sending={t("contact_sending")}
-            data-msg-success={t("contact_success")}
-            data-msg-error={t("contact_error")}
-            data-msg-required={t("contact_error_required")}
-            data-msg-invalid-email={t("contact_error_email")}
-            data-label-send={t("contact_send")}
-            novalidate
+      <ul class="channels">
+        <li>
+          <Icon name="mail" />
+          <span class="channel-label">{t("contact_emailLabel")}</span>
+          <a href={"mailto:" + t("contact_emailValue")} class="channel-value">{t("contact_emailValue")}</a>
+        </li>
+        <li>
+          <Icon name="phone" />
+          <span class="channel-label">{t("contact_phoneLabel")}</span>
+          <a href={"tel:" + t("contact_phoneValue").replace(/[^+\d]/g, "")} class="channel-value">
+            {t("contact_phoneValue")}
+          </a>
+        </li>
+        <li>
+          <Icon name="linkedin" />
+          <span class="channel-label">{t("contact_linkedinLabel")}</span>
+          <a
+            href="https://www.linkedin.com/in/ernesto-nunez-marrero/"
+            class="channel-value"
+            target="_blank"
+            rel="noopener noreferrer me"
           >
-            <div class="form-row">
-              <div class="form-field">
-                <label for="contact-firstName">{t("contact_fname")}</label>
-                <input
-                  id="contact-firstName"
-                  name="firstName"
-                  autocomplete="given-name"
-                  placeholder={t("contact_fname_placeholder")}
-                  required
-                />
-              </div>
+            {t("contact_linkedinValue")}<span class="visually-hidden"> {t("new_tab")}</span>
+          </a>
+        </li>
+        <li>
+          <Icon name="pin" />
+          <span class="channel-label">{t("contact_locationLabel")}</span>
+          <span class="channel-value">{t("contact_locationValue")}</span>
+        </li>
+      </ul>
 
-              <div class="form-field">
-                <label for="contact-lastName">{t("contact_lname")}</label>
-                <input
-                  id="contact-lastName"
-                  name="lastName"
-                  autocomplete="family-name"
-                  placeholder={t("contact_lname_placeholder")}
-                  required
-                />
-              </div>
-            </div>
+      <a
+        class="text-link cv-link"
+        href="/assets/Ernesto_Nuñez_Marrero_-_Full_Stack_Senior_Developer.pdf"
+        download="Ernesto_Nuñez_Marrero_CV.pdf"
+      >
+        <Icon name="download" />
+        {t("about_downloadCV")} (PDF)
+      </a>
+    </div>
 
-            <div class="form-field">
-              <label for="contact-email">{t("contact_form_email")}</label>
-              <input
-                id="contact-email"
-                name="email"
-                type="email"
-                autocomplete="email"
-                placeholder={t("contact_form_email_placeholder")}
-                required
-              />
-            </div>
+    <div class="form-panel">
+      <h3 class="form-title">{t("contact_form_title")}</h3>
+      <form
+        id="contact-form"
+        class="form"
+        data-msg-sending={t("contact_sending")}
+        data-msg-success={t("contact_success")}
+        data-msg-error={t("contact_error")}
+        data-msg-required={t("contact_error_required")}
+        data-msg-invalid-email={t("contact_error_email")}
+        data-label-send={t("contact_send")}
+        novalidate
+      >
+        <div class="form-row">
+          <div class="field">
+            <label for="contact-firstName">{t("contact_fname")}</label>
+            <input
+              id="contact-firstName"
+              name="firstName"
+              autocomplete="given-name"
+              placeholder={t("contact_fname_placeholder")}
+              maxlength="80"
+              required
+            />
+          </div>
 
-            <div class="form-field">
-              <label for="contact-message">{t("contact_message")}</label>
-              <textarea
-                id="contact-message"
-                name="message"
-                placeholder={t("contact_message_placeholder")}
-                required
-              ></textarea>
-            </div>
-
-            <!-- Honeypot: hidden from real visitors, bots tend to fill every field. -->
-            <div class="form-field hp-field" aria-hidden="true">
-              <label for="contact-website">Website</label>
-              <input id="contact-website" name="website" tabindex="-1" autocomplete="off" />
-            </div>
-
-            <p class="form-status" role="status" aria-live="polite"></p>
-
-            <button type="submit" class="btn-submit">
-              <span class="btn-submit-label">{t("contact_send")}</span>
-              <PixelIcon name="send" class="icon-sm" />
-            </button>
-          </form>
+          <div class="field">
+            <label for="contact-lastName">{t("contact_lname")}</label>
+            <input
+              id="contact-lastName"
+              name="lastName"
+              autocomplete="family-name"
+              placeholder={t("contact_lname_placeholder")}
+              maxlength="80"
+              required
+            />
+          </div>
         </div>
-      </div>
+
+        <div class="field">
+          <label for="contact-email">{t("contact_form_email")}</label>
+          <input
+            id="contact-email"
+            name="email"
+            type="email"
+            inputmode="email"
+            autocomplete="email"
+            spellcheck="false"
+            placeholder={t("contact_form_email_placeholder")}
+            maxlength="200"
+            required
+          />
+        </div>
+
+        <div class="field">
+          <label for="contact-message">{t("contact_message")}</label>
+          <textarea
+            id="contact-message"
+            name="message"
+            rows="5"
+            placeholder={t("contact_message_placeholder")}
+            maxlength="4000"
+            required
+          ></textarea>
+        </div>
+
+        <!-- Honeypot: hidden from real visitors, bots tend to fill every field. -->
+        <div class="hp-field" aria-hidden="true">
+          <label for="contact-website">Website</label>
+          <input id="contact-website" name="website" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <p class="form-status" role="status" aria-live="polite"></p>
+
+        <button type="submit" class="btn btn-primary btn-submit">
+          <span class="btn-submit-label">{t("contact_send")}</span>
+          <Icon name="send" />
+        </button>
+      </form>
     </div>
   </div>
 </section>
 
 <style>
-  /* ============================================================
-     BASE
-  ============================================================ */
-  .contact-section {
+  .contact {
     position: relative;
-    padding: 6rem 0;
-    overflow: hidden;
-    background: hsl(var(--card) / 0.12);
-  }
-
-  /* ============================================================
-     ANIMATIONS (FRAMER-LIKE)
-  ============================================================ */
-  @keyframes fade-in-left {
-    0% {
-      opacity: 0;
-      transform: translateX(-24px);
-      filter: blur(6px);
-    }
-    60% {
-      opacity: 1;
-      transform: translateX(4px);
-    }
-    100% {
-      opacity: 1;
-      transform: translateX(0);
-      filter: blur(0);
-    }
-  }
-
-  @keyframes fade-in-right {
-    0% {
-      opacity: 0;
-      transform: translateX(24px);
-      filter: blur(6px);
-    }
-    60% {
-      opacity: 1;
-      transform: translateX(-4px);
-    }
-    100% {
-      opacity: 1;
-      transform: translateX(0);
-      filter: blur(0);
-    }
-  }
-
-  .reveal-left,
-  .reveal-right {
-    opacity: 0;
-  }
-
-  .reveal-left.in-view {
-    animation: fade-in-left 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  }
-
-  .reveal-right.in-view {
-    animation: fade-in-right 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  }
-
-  /* ============================================================
-     GRID / TEXT / FORM (same as yours)
-  ============================================================ */
-
-  .decor {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(80px);
-    pointer-events: none;
-  }
-
-  .decor-left {
-    top: 0;
-    left: 0;
-    width: 260px;
-    height: 260px;
-    background: hsl(var(--primary) / 0.15);
-    transform: translate(-50%, -50%);
-  }
-
-  .decor-right {
-    bottom: 0;
-    right: 0;
-    width: 380px;
-    height: 380px;
-    background: hsl(var(--purple) / 0.15);
-    transform: translate(35%, 35%);
-  }
-
-  .contact-container {
-    max-width: 1240px;
-    margin: 0 auto;
-    padding: 0 1rem;
-    position: relative;
-    z-index: 10;
   }
 
   .contact-grid {
     display: grid;
-    /* See Hero.astro's .hero-grid comment: without an explicit track size,
-       grid items' default min-width: auto lets large heading text blow out
-       the single mobile column past the viewport instead of wrapping. */
     grid-template-columns: minmax(0, 1fr);
-    gap: 3rem;
+    gap: var(--s-8);
   }
 
-  @media (min-width: 1024px) {
+  @media (min-width: 960px) {
     .contact-grid {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 3rem;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      gap: var(--s-9);
+      align-items: start;
     }
   }
 
   .contact-title {
-    font-family: var(--font-display);
-    letter-spacing: 0.03em;
-    font-size: 2rem;
+    font-size: var(--text-3xl);
     font-weight: 800;
-    margin-bottom: 1.5rem;
-    color: hsl(var(--foreground));
-    /* See Hero.astro's .hero-title comment: Press Start 2P renders words
-       much wider than normal, so long words need to be able to break. */
-    overflow-wrap: break-word;
-    word-break: break-word;
+    letter-spacing: -0.03em;
+    margin-bottom: var(--s-5);
   }
 
-  @media (min-width: 768px) {
-    .contact-title {
-      font-size: 2.8rem;
+  .contact-intro {
+    font-size: var(--text-lg);
+    color: var(--mist);
+    line-height: 1.55;
+    max-width: 30rem;
+    margin-bottom: var(--s-7);
+  }
+
+  .channels {
+    list-style: none;
+    padding: 0;
+    border-top: 1px solid var(--on-ink-line);
+    margin-bottom: var(--s-5);
+  }
+
+  .channels li {
+    display: grid;
+    grid-template-columns: 1.25rem 5.5rem minmax(0, 1fr);
+    align-items: center;
+    gap: var(--s-3);
+    min-height: 3.25rem;
+    padding-block: var(--s-2);
+    border-bottom: 1px solid var(--on-ink-line);
+  }
+
+  .channels :global(svg) {
+    width: 1.125rem;
+    height: 1.125rem;
+    color: var(--mint);
+  }
+
+  .channel-label {
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: var(--mist);
+  }
+
+  .channel-value {
+    font-weight: 600;
+    font-size: var(--text-sm);
+    overflow-wrap: anywhere;
+    color: #fff;
+  }
+
+  a.channel-value {
+    text-decoration: underline;
+    text-decoration-color: rgb(255 255 255 / 0.35);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    a.channel-value:hover {
+      color: var(--mint);
+      text-decoration-color: currentColor;
     }
   }
 
-  .contact-description {
-    color: hsl(var(--muted-foreground));
-    font-size: 1.2rem;
-    margin-bottom: 2rem;
-    line-height: 1.6;
+  /* ---------- Form ---------- */
+  .form-panel {
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: var(--radius);
+    padding: clamp(var(--s-5), 4vw, var(--s-7));
+    box-shadow: 0 24px 48px -24px rgb(0 0 0 / 0.45);
   }
 
-  .contact-info {
-    display: flex;
-    flex-direction: column;
-    gap: 1.75rem;
+  /* focus ring inside the white panel goes back to teal */
+  .form-panel :focus-visible {
+    outline-color: var(--teal);
   }
 
-  .info-row {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
+  .form-title {
+    font-size: var(--text-xl);
+    margin-bottom: var(--s-5);
   }
 
-  .info-icon {
-    width: 3rem;
-    height: 3rem;
-    border-radius: 50%;
-    background: hsl(var(--primary) / 0.12);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: hsl(var(--primary));
-  }
-
-  .icon-sm {
-    width: 20px;
-    height: 20px;
-  }
-
-  .info-label {
-    font-size: 0.85rem;
-    color: hsl(var(--muted-foreground));
-  }
-
-  .info-value {
-    color: hsl(var(--foreground));
-    font-size: 1rem;
-    font-weight: 500;
-  }
-
-  .contact-form {
-  }
-
-  .form-card {
-    background: hsl(var(--card) / 0.35);
-    backdrop-filter: blur(15px);
-    border-radius: 1rem;
-    border: 1px solid hsl(var(--border) / 0.7);
-    padding: 0.5rem;
-  }
-
-  .form-content {
-    padding: 1.5rem;
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-  }
-
-  @media (max-width: 600px) {
-    .form-content {
-      padding: 0.5rem;
-    }
+  .form {
+    display: grid;
+    gap: var(--s-4);
   }
 
   .form-row {
     display: grid;
-    gap: 1rem;
-    /* Single column on mobile -- two inputs side by side on a narrow phone
-       have no room to breathe, and (like every other grid fixed elsewhere
-       in this file) grid items default to min-width: auto, so unconstrained
-       "1fr 1fr" columns don't actually shrink below the inputs' own
-       intrinsic minimum width, breaking out of the form card. */
+    gap: var(--s-4);
     grid-template-columns: minmax(0, 1fr);
   }
 
-  @media (min-width: 480px) {
+  @media (min-width: 520px) {
     .form-row {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     }
   }
 
-  .form-field {
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
+  .field {
+    display: grid;
+    gap: var(--s-2);
   }
 
   label {
-    font-size: 0.85rem;
+    font-size: var(--text-sm);
     font-weight: 600;
-    color: hsl(var(--foreground));
   }
 
   input,
   textarea {
-    background: hsl(var(--background) / 0.22);
-    border: 1px solid hsl(var(--border) / 0.7);
-    padding: 0.65rem 0.75rem;
-    border-radius: 0.5rem;
-    color: hsl(var(--foreground));
-    outline: none;
-    transition: border 0.2s;
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.75rem 0.875rem;
+    font-size: 1rem; /* 16px: stops iOS zooming into the field */
+    background: var(--surface);
+    border: 1.5px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 8.5rem;
+    line-height: 1.5;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: #62717f; /* 5:1 on white */
   }
 
   input:focus,
   textarea:focus {
-    border-color: hsl(var(--primary));
+    outline: none;
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px rgb(10 116 102 / 0.2);
   }
 
-  .btn-submit {
-    margin-top: 0.5rem;
-    background: hsl(var(--primary));
-    color: white;
-    border: none;
-    padding: 0.9rem;
-    border-radius: 0.6rem;
-    font-size: 1rem;
-    font-weight: 500;
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    gap: 0.5rem;
-    cursor: pointer;
-    transition: background 0.2s;
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: none;
   }
 
-  .btn-submit:hover {
-    background: hsl(var(--primary) / 0.9);
-  }
-
-  .btn-submit:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
+  [aria-invalid="true"] {
+    border-color: var(--danger);
   }
 
   .hp-field {
@@ -413,54 +314,50 @@ const t = useTranslations(lang);
   }
 
   .form-status {
-    margin: 0;
-    min-height: 1.2em;
-    font-size: 0.85rem;
+    min-height: 1.5em;
+    font-size: var(--text-sm);
+    font-weight: 600;
+  }
+
+  .form-status:empty {
+    min-height: 0;
   }
 
   .form-status[data-state="success"] {
-    color: #22c55e;
+    color: var(--success);
   }
 
   .form-status[data-state="error"] {
-    color: #ef4444;
+    color: var(--danger);
   }
 
-  .text-gradient {
-    background-image: linear-gradient(90deg, #6366f1, #a855f7, #ec4899);
-    -webkit-background-clip: text;
-    color: transparent;
+  .btn-submit {
+    width: 100%;
+    min-height: 3.25rem;
+    font-size: var(--text-md);
+  }
+
+  /* the submit button sits on white, so it keeps the light-ground style */
+  .form-panel .btn-primary {
+    background: var(--ink);
+    color: #fff;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .form-panel .btn-primary:hover {
+      background: var(--teal);
+    }
+  }
+
+  .btn-submit:disabled {
+    opacity: 0.7;
+    cursor: progress;
   }
 </style>
 
 <script>
-  // See TechStack.astro's identical comment: this must run on
-  // "astro:page-load" (fires after initial load AND every client-side
-  // View Transitions navigation), not as bare top-level code, or a
-  // client-side navigation into this section leaves it stuck at
-  // opacity: 0 until a hard reload.
-  document.addEventListener("astro:page-load", () => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("in-view");
-            observer.unobserve(entry.target); // once: true
-          }
-        });
-      },
-      { threshold: 0.2 },
-    );
-
-    document
-      .querySelectorAll(".reveal-left, .reveal-right")
-      .forEach((el) => observer.observe(el));
-  });
-</script>
-
-<script>
-  // See the reveal-animation script above for why astro:page-load (not bare
-  // top-level code) is required after View Transitions navigation.
+  // Runs on "astro:page-load" (initial load AND every client-side
+  // navigation via ClientRouter), not as bare top-level code.
   document.addEventListener("astro:page-load", () => {
     const form = document.getElementById("contact-form") as HTMLFormElement | null;
     if (!form) return;
@@ -486,6 +383,12 @@ const t = useTranslations(lang);
       else status.removeAttribute("data-state");
     }
 
+    function markInvalid(fields: (HTMLInputElement | HTMLTextAreaElement | null)[]) {
+      form?.querySelectorAll("[aria-invalid]").forEach((el) => el.removeAttribute("aria-invalid"));
+      fields.forEach((el) => el?.setAttribute("aria-invalid", "true"));
+      fields.find(Boolean)?.focus();
+    }
+
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
 
@@ -497,13 +400,24 @@ const t = useTranslations(lang);
       const website = String(data.get("website") ?? "").trim();
 
       if (!firstName || !lastName || !email || !message) {
+        const byName = (n: string) => form.querySelector<HTMLInputElement | HTMLTextAreaElement>(`[name="${n}"]`);
+        markInvalid(
+          [
+            !firstName && byName("firstName"),
+            !lastName && byName("lastName"),
+            !email && byName("email"),
+            !message && byName("message"),
+          ].filter((el): el is HTMLInputElement | HTMLTextAreaElement => Boolean(el)),
+        );
         setStatus(messages.required, "error");
         return;
       }
       if (!emailInput?.checkValidity()) {
+        markInvalid([emailInput]);
         setStatus(messages.invalidEmail, "error");
         return;
       }
+      markInvalid([]);
 
       if (submitBtn) submitBtn.disabled = true;
       if (submitLabel) submitLabel.textContent = messages.sending;

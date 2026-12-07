@@ -11,18 +11,15 @@ El sitio presenta mis **habilidades**, **proyectos**, **experiencia**, **contact
 
 ### **Frontend**
 - Astro  
-- TailwindCSS  
+- CSS con tokens propios (`src/styles/global.css`)  
 - JavaScript / TypeScript  
-- lucide-astro (iconos)  
-- Animaciones CSS personalizadas *(fade-up, slide-in, onViewport)*  
-- Intersection Observer para efectos dinámicos al hacer scroll  
+- Iconos SVG propios (`src/components/Icon.astro`)  
+- Animación mínima en CSS, respeta `prefers-reduced-motion`; el contenido nunca depende de JS para verse  
 
 ### **Assets & Styling**
 - Arquitectura basada en **components + sections**  
-- Glassmorphism  
-- Blur backgrounds  
-- Gradientes animados  
-- Tipografías modernas  
+- Identidad de marca documentada en `docs/BRAND.md` (monograma EÑ, paleta navy/teal, Archivo autoalojada)  
+- Portadas de proyectos generadas en código desde el stack (`src/components/ProjectCover.astro`)  
 
 ---
 

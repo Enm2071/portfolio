@@ -1,19 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-    <!-- Brand favicon: matches Navbar.astro's logo mark (lucide "Code2") in
-         the site's own gradient tokens (Layout.astro's primary blue #3b82f6
-         through purple #a855f7 theme variables), on the same dark charcoal
-         background color the whole site uses. Replaces Astro's stock
-         default rocket-mark favicon, which had no relation to the brand. -->
-    <defs>
-        <linearGradient id="brand-gradient" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#60a5fa" />
-            <stop offset="100%" stop-color="#a855f7" />
-        </linearGradient>
-    </defs>
-    <rect width="24" height="24" rx="6" fill="#111418" />
-    <g fill="none" stroke="url(#brand-gradient)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-        <path d="m15 8 3 4-3 4" />
-        <path d="m9 8-3 4 3 4" />
-        <path d="m13 6-2 12" />
-    </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Brand monogram "EÑ" (see docs/BRAND.md): navy tile, white letters,
+       mint tilde. Paths only, so it renders the same everywhere. -->
+  <rect width="32" height="32" rx="7" fill="#0e2235"/>
+  <g fill="#ffffff">
+    <path d="M6 11h7.4v2.6H8.6v2.6h4.2v2.5H8.6v2.7h4.8V24H6z"/>
+    <path d="M15.8 11h2.7l4.9 8.1V11H26v13h-2.7l-4.9-8.1V24h-2.6z"/>
+  </g>
+  <path d="M16.4 8.4c1.3-1.7 2.6-1.9 4-.8 1.6 1.2 2.9 1.1 4.6-.9" fill="none" stroke="#5fd0bc" stroke-width="1.9" stroke-linecap="round"/>
 </svg>

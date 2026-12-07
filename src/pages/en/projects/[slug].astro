@@ -1,6 +1,7 @@
 ---
 import Layout from "../../../layouts/Layout.astro";
 import Navbar from "../../../components/Navbar.astro";
+import Footer from "../../../components/Footer.astro";
 import ProjectDetail from "../../../components/ProjectDetail.astro";
 import { useTranslations } from "../../../i18n/utils";
 import { getProjectBySlug } from "../../../data/projects";
@@ -21,70 +22,28 @@ const breadcrumbs = meta
 	: undefined;
 
 // Rich-result eligible: a project detail page is a portfolio work sample,
-// which schema.org models as CreativeWork (tags -> keywords, the project
-// image/description already computed above for OG/Twitter get reused here
-// too rather than re-derived).
+// which schema.org models as CreativeWork (tags -> keywords). No image:
+// project covers are drawn in HTML/CSS from the stack, so the page falls
+// back to Layout's default OG image (the profile photo).
 const structuredData = meta
 	? [
 			{
 				"@type": "CreativeWork",
 				name: projectTitle,
 				description: pageDescription,
-				image: meta.image,
 				keywords: meta.tags.join(", "),
 				url: Astro.url.href,
+				inLanguage: "en-US",
 				creator: { "@id": `${Astro.site}#person` },
 			},
 		]
 	: undefined;
 ---
 
-<Layout
-	title={pageTitle}
-	description={pageDescription}
-	image={meta?.image}
-	breadcrumbs={breadcrumbs}
-	structuredData={structuredData}
->
-	<div class="page">
-		<Navbar />
-		<main>
-			<ProjectDetail slug={slug as string} />
-		</main>
-		<footer>
-			<div class="footer-inner">
-				<p>
-					© {new Date().getFullYear()} Ernesto Nuñez Marrero. All rights reserved.
-				</p>
-			</div>
-		</footer>
-	</div>
+<Layout title={pageTitle} description={pageDescription} breadcrumbs={breadcrumbs} structuredData={structuredData}>
+	<Navbar />
+	<main id="main">
+		<ProjectDetail slug={slug as string} />
+	</main>
+	<Footer />
 </Layout>
-
-<style>
-	.page {
-		min-height: 100vh;
-		background-color: hsl(var(--background));
-		color: hsl(var(--foreground));
-		overflow-x: hidden;
-	}
-
-	footer {
-		padding: 2rem 0;
-		text-align: center;
-		color: hsl(var(--muted-foreground));
-		background-color: hsl(var(--background));
-		border-top: 1px solid hsl(var(--border) / 0.6);
-	}
-
-	.footer-inner {
-		max-width: 1240px;
-		margin: 0 auto;
-		padding: 0 1rem;
-		font-size: 0.875rem;
-	}
-
-	.footer-inner p {
-		margin: 0;
-	}
-</style>

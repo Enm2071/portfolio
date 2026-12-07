@@ -1,0 +1,77 @@
+---
+// Brand mark: an "EÑ" monogram drawn as paths (so it renders identically
+// as favicon, touch icon and inline), plus the "Ernesto Nuñez" wordmark
+// set in the brand face. The tilde is the one accent-colored stroke: it
+// is the letter that makes the name Dominican/Spanish, and the mark that
+// a generic "</>" logo can never carry. See docs/BRAND.md.
+interface Props {
+  /** "light" = navy tile on light ground; "ink" = on a navy field. */
+  tone?: "light" | "ink";
+  wordmark?: boolean;
+  class?: string;
+}
+
+const { tone = "light", wordmark = true, class: className } = Astro.props;
+---
+
+<span class:list={["logo", `logo--${tone}`, className]}>
+  <svg class="logo-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false">
+    <rect class="logo-tile" width="32" height="32" rx="7" />
+    <g class="logo-letters">
+      <path d="M6 11h7.4v2.6H8.6v2.6h4.2v2.5H8.6v2.7h4.8V24H6z" />
+      <path d="M15.8 11h2.7l4.9 8.1V11H26v13h-2.7l-4.9-8.1V24h-2.6z" />
+    </g>
+    <path class="logo-tilde" d="M16.4 8.4c1.3-1.7 2.6-1.9 4-.8 1.6 1.2 2.9 1.1 4.6-.9" />
+  </svg>
+  {wordmark && <span class="logo-word" translate="no">Ernesto Nuñez</span>}
+</span>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    line-height: 1;
+  }
+
+  .logo-mark {
+    width: 2rem;
+    height: 2rem;
+    flex: none;
+  }
+
+  .logo-tile {
+    fill: var(--ink);
+  }
+
+  .logo-letters {
+    fill: #fff;
+  }
+
+  .logo-tilde {
+    fill: none;
+    stroke: var(--mint);
+    stroke-width: 1.9;
+    stroke-linecap: round;
+  }
+
+  .logo--ink .logo-tile {
+    fill: #fff;
+  }
+
+  .logo--ink .logo-letters {
+    fill: var(--ink);
+  }
+
+  .logo--ink .logo-tilde {
+    stroke: var(--teal);
+  }
+
+  .logo-word {
+    font-stretch: var(--wide);
+    font-weight: 700;
+    font-size: 1.0625rem;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+</style>

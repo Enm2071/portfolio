@@ -1,0 +1,81 @@
+---
+import Logo from "./Logo.astro";
+import { alternateLangPath, getLangFromUrl, useTranslations } from "../i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const alt = alternateLangPath(Astro.url);
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer on-ink">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <Logo tone="ink" />
+      <p class="footer-role">{t("footer_role")}</p>
+    </div>
+
+    <nav aria-label={t("footer_nav_label")}>
+      <ul class="footer-links">
+        <li><a class="text-link" href={`/${lang}/about`}>{t("nav_about")}</a></li>
+        <li><a class="text-link" href={`/${lang}/#projects`}>{t("nav_projects")}</a></li>
+        <li><a class="text-link" href={`/${lang}/#contact`}>{t("nav_contact")}</a></li>
+        <li>
+          <a class="text-link" href="https://www.linkedin.com/in/ernesto-nunez-marrero/" target="_blank" rel="noopener noreferrer me">
+            LinkedIn<span class="visually-hidden"> {t("new_tab")}</span>
+          </a>
+        </li>
+        <li>
+          <a class="text-link" href={alt.href} hreflang={alt.lang} lang={alt.lang}>
+            {alt.lang === "en" ? "English" : "Español"}
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+  <div class="wrap">
+    <p class="footer-legal">© {year} Ernesto Nuñez Marrero. {t("footer_rights")}</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    padding-block: var(--s-7) var(--s-6);
+    border-top: 1px solid var(--on-ink-line);
+  }
+
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--s-6);
+    padding-bottom: var(--s-6);
+  }
+
+  .footer-brand {
+    display: grid;
+    gap: var(--s-3);
+  }
+
+  .footer-role {
+    color: var(--mist);
+    font-size: var(--text-sm);
+    max-width: 24rem;
+  }
+
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--s-5);
+    list-style: none;
+    padding: 0;
+  }
+
+  .footer-legal {
+    padding-top: var(--s-5);
+    border-top: 1px solid var(--on-ink-line);
+    color: var(--mist);
+    font-size: var(--text-xs);
+  }
+</style>

@@ -1,0 +1,194 @@
+---
+// A project's cover, drawn in code: its real stack, sorted into the layer of
+// the system each tool lives in, laid out as a small architecture diagram
+// (a spine with one node per layer). It replaces stock photography with
+// something specific and true about each project. Decorative to assistive
+// tech: the same information is always available as text next to it
+// (visually hidden in the grid card, as a list on the detail page).
+import { layersFor, layerKey } from "../data/stack";
+import { getLangFromUrl, useTranslations } from "../i18n/utils";
+
+interface Props {
+  slug: string;
+  tags: string[];
+  domain: string;
+  size?: "sm" | "lg";
+}
+
+const { slug, tags, domain, size = "sm" } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const layers = layersFor(tags);
+---
+
+<div class:list={["cover", `cover--${size}`]} aria-hidden="true" transition:name={`project-cover-${slug}`}>
+  <p class="cover-domain">{domain}</p>
+  <ol class="cover-layers">
+    {layers.map((layer, i) => (
+      <li class="cover-layer" style={`--i:${i}`}>
+        <span class="cover-label">{t(layerKey(layer.id))}</span>
+        <span class="cover-nodes">
+          {layer.tags.map((tag) => (
+            <span class="cover-node" translate="no">{tag}</span>
+          ))}
+        </span>
+      </li>
+    ))}
+  </ol>
+</div>
+
+<style>
+  .cover {
+    --dot: rgb(255 255 255 / 0.07);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-4);
+    min-height: clamp(13rem, 10rem + 6vw, 15rem);
+    padding: var(--s-4) var(--s-5) var(--s-5) var(--s-4);
+    background-color: var(--ink);
+    /* diagram canvas: a quiet dot grid, the paper diagrams are drawn on */
+    background-image: radial-gradient(var(--dot) 1px, transparent 1.2px);
+    background-size: 14px 14px;
+    background-position: 7px 7px;
+    color: #fff;
+    border-radius: var(--radius);
+    /* a minimum height, not a fixed ratio: a project with many layers
+       grows its cover instead of clipping it */
+  }
+
+  /* the project's field, set large: the typographic half of the cover */
+  .cover-domain {
+    max-width: 14ch;
+    font-size: clamp(1.25rem, 1rem + 0.9vw, 1.625rem);
+    font-weight: 750;
+    font-stretch: 114%;
+    letter-spacing: -0.025em;
+    line-height: 1.02;
+    color: #fff;
+    text-wrap: balance;
+  }
+
+  .cover-layers {
+    position: relative;
+    display: grid;
+    gap: 0.75rem;
+    margin-top: auto;
+    padding: 0 0 0 1.125rem;
+    list-style: none;
+  }
+
+  /* the spine that ties the layers together */
+  .cover-layers::before {
+    content: "";
+    position: absolute;
+    left: 0.25rem;
+    top: 0.75rem;
+    bottom: 0.75rem;
+    width: 1.5px;
+    background: var(--mint);
+    opacity: 0.7;
+  }
+
+  .cover-layer {
+    position: relative;
+    display: grid;
+    grid-template-columns: 5.25rem minmax(0, 1fr);
+    align-items: center;
+    gap: var(--s-2);
+    transition: transform 320ms var(--ease-out);
+    transition-delay: calc(var(--i) * 30ms);
+  }
+
+  .cover-layer::before {
+    content: "";
+    position: absolute;
+    left: calc(-1.125rem + 0.25rem - 3.25px);
+    top: 50%;
+    width: 8px;
+    height: 8px;
+    margin-top: -4px;
+    border-radius: 50%;
+    background: var(--ink);
+    border: 1.5px solid var(--mint);
+  }
+
+  .cover-label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--mist);
+    line-height: 1.2;
+  }
+
+  .cover-nodes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+  }
+
+  .cover-node {
+    padding: 0.3rem 0.55rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.25;
+    white-space: nowrap;
+    background: var(--ink-2);
+    border: 1px solid rgb(255 255 255 / 0.2);
+    border-radius: 4px;
+  }
+
+  .cover-layer:first-child .cover-node {
+    background: var(--mint);
+    border-color: var(--mint);
+    color: var(--ink);
+  }
+
+  /* ---------- Large (detail page) ---------- */
+  .cover--lg {
+    min-height: 20rem;
+    padding: var(--s-5) var(--s-5) var(--s-6);
+    gap: var(--s-5);
+    background-size: 18px 18px;
+  }
+
+  .cover--lg .cover-domain {
+    font-size: var(--text-2xl);
+  }
+
+  .cover--lg .cover-layers {
+    gap: var(--s-4);
+    padding-left: 1.5rem;
+  }
+
+  .cover--lg .cover-layer {
+    grid-template-columns: 5.25rem minmax(0, 1fr);
+  }
+
+  @media (min-width: 640px) {
+    .cover--lg .cover-layer {
+      grid-template-columns: 6.5rem minmax(0, 1fr);
+    }
+  }
+
+  .cover--lg .cover-layer::before {
+    left: calc(-1.5rem + 0.25rem - 4.25px);
+    width: 10px;
+    height: 10px;
+    margin-top: -5px;
+  }
+
+  .cover--lg .cover-label {
+    font-size: var(--text-sm);
+  }
+
+  .cover--lg .cover-node {
+    font-size: var(--text-sm);
+    padding: 0.375rem 0.75rem;
+  }
+
+  @media (max-width: 380px) {
+    .cover-layer {
+      grid-template-columns: 4.5rem minmax(0, 1fr);
+    }
+  }
+</style>

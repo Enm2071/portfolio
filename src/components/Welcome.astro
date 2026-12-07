@@ -1,36 +1,17 @@
 ---
 import Contact from "./Contact.astro";
+import Footer from "./Footer.astro";
 import Hero from "./Hero.astro";
 import Navbar from "./Navbar.astro";
 import Projects from "./Projects.astro";
 import TechStack from "./TechStack.astro";
 ---
 
-<div
-	class="min-h-screen bg-background text-foreground overflow-x-hidden font-sans"
->
-	<Navbar />
-	<main>
-		<Hero />
-		<TechStack />
-		<Projects />
-		<Contact />
-	</main>
-
-	<footer
-		class="py-8 text-center text-sm text-muted-foreground w-full"
-	>
-		<div class="container mx-auto px-4 text-center">
-			<p>© {
-					new Date().getFullYear()
-				} Ernesto Nuñez Marrero. All rights reserved.</p>
-		</div>
-	</footer>
-</div>
-
-<style>
-	footer {
-		background-color: hsl(var(--background));
-		text-align: center;
-	}
-</style>
+<Navbar />
+<main id="main">
+	<Hero />
+	<TechStack />
+	<Projects />
+	<Contact />
+</main>
+<Footer />

@@ -5,8 +5,15 @@ export const onRequest = defineMiddleware((context, next) => {
   const { request, url } = context;
   const pathname = url.pathname;
 
-  // Skip assets and API
-  if (pathname.startsWith("/favicon") || pathname.startsWith("/api/") || pathname.includes(".")) {
+  // Skip assets, API, and Astro's own endpoints ("/_image" for astro:assets,
+  // "/_astro", "/_server-islands") -- redirecting those to "/es/_image"
+  // 404s every optimized image served on demand.
+  if (
+    pathname.startsWith("/favicon") ||
+    pathname.startsWith("/api/") ||
+    pathname.startsWith("/_") ||
+    pathname.includes(".")
+  ) {
     return next();
   }
 

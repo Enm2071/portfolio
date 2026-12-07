@@ -1,446 +1,229 @@
 ---
+import { Image } from "astro:assets";
 import profileImage from "../assets/images/enm.jpeg";
-import PixelIcon from "./PixelIcon.astro";
+import Icon from "./Icon.astro";
 import { getLangFromUrl, useTranslations } from "../i18n/utils";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
+
+const facts = [
+  { label: t("fact_experience_label"), value: t("fact_experience_value") },
+  { label: t("fact_current_label"), value: t("fact_current_value") },
+  { label: t("fact_location_label"), value: t("fact_location_value") },
+  { label: t("fact_languages_label"), value: t("fact_languages_value") },
+];
 ---
 
-<section id="about" class="hero">
-  <!-- Background Blobs -->
-  <div class="hero-bg">
-    <div class="blob blob-right"></div>
-    <div class="blob blob-left"></div>
-  </div>
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1 id="hero-title" class="hero-title">
+        <span class="hero-name" translate="no">Ernesto Nuñez</span><span class="visually-hidden">, </span>
+        <span class="hero-role">{t("hero_role")}</span>
+      </h1>
 
-  <div class="hero-container">
-    <div class="hero-grid">
-      <!-- ============================
-           LEFT SIDE — TEXT
-      ============================ -->
-      <div class="hero-text animate-slide-in-left">
-        <h1 class="hero-title" set:html={t("about_title")} />
+      <p class="hero-lead">{t("hero_lead")}</p>
 
-        <!-- Short professional snippet (one-line) -->
-        <div class="hero-paragraphs">
-          <p>{t("about_snippet")}</p>
-        </div>
-
-        <div class="hero-buttons">
-          <a
-            class="btn-outline btn-readmore"
-            href={`/${lang}/about`}
-            aria-label={t("about_readMore")}
-          >
-            <PixelIcon name="info" class="icon-left" />
-            <span class="readmore-label">{t("about_readMore")}</span>
-            <PixelIcon name="arrow-right" class="icon-right" />
-          </a>
-          <div>
-            <a
-              class="btn-primary"
-              href="https://www.linkedin.com/in/ernesto-nunez-marrero/"
-              target="_blank"
-            >
-              {t("about_viewProjects")}
-              <PixelIcon name="arrow-right" class="icon-sm" />
-            </a>
-            <a
-              href="/assets/Ernesto_Nuñez_Marrero_-_Full_Stack_Senior_Developer.pdf"
-              download="Ernesto_Nuñez_Marrero_CV.pdf"
-              class="btn-outline"
-            >
-              {t("about_downloadCV")}
-              <PixelIcon name="download" class="icon-sm" />
-            </a>
-          </div>
-        </div>
-
-        <div class="hero-stats">
-          <div>
-            <p class="stat-number">7+</p>
-            <p class="stat-label">{t("about_yearsExp")}</p>
-          </div>
-          <div>
-            <p class="stat-number">30+</p>
-            <p class="stat-label">{t("about_projects")}</p>
-          </div>
-          <div>
-            <p class="stat-number">100%</p>
-            <p class="stat-label">{t("about_commitment")}</p>
-          </div>
-        </div>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href={`/${lang}/#contact`}>{t("hero_cta_contact")}</a>
+        <a
+          class="btn btn-secondary"
+          href="/assets/Ernesto_Nuñez_Marrero_-_Full_Stack_Senior_Developer.pdf"
+          download="Ernesto_Nuñez_Marrero_CV.pdf"
+        >
+          <Icon name="download" />
+          {t("about_downloadCV")}
+        </a>
       </div>
 
-      <!-- ============================
-           RIGHT SIDE — IMAGE
-      ============================ -->
-      <div class="hero-image animate-fade-in">
-        <div class="image-frame">
-          <div class="img-overlay"></div>
-
-          <!-- Imagen real (descomentar si la quieres visible) -->
-          <img
-            src={profileImage.src}
-            alt={t("profile_photo_alt")}
-            class="real-image centered-image"
-            transition:name="profile-photo"
-          />
-
-          <div class="floating-badge">
-            <p class="badge-label">{t("about_currentStatus")}</p>
-            <p class="badge-text">{t("about_currentStatusMessage")}</p>
-          </div>
-        </div>
-
-        <div class="image-bg"></div>
+      <div class="hero-links">
+        <a class="text-link" href={`/${lang}/about`}>
+          {t("about_readMore")}
+          <Icon name="arrow-right" />
+        </a>
+        <a
+          class="text-link"
+          href="https://www.linkedin.com/in/ernesto-nunez-marrero/"
+          target="_blank"
+          rel="noopener noreferrer me"
+        >
+          <Icon name="linkedin" />
+          {t("hero_linkedin")}
+          <span class="visually-hidden">{t("new_tab")}</span>
+        </a>
       </div>
     </div>
+
+    <div class="hero-photo">
+      <Image
+        src={profileImage}
+        alt={t("profile_photo_alt")}
+        widths={[320, 480, 640]}
+        sizes="(min-width: 960px) 26rem, 80vw"
+        loading="eager"
+        fetchpriority="high"
+        class="photo"
+        transition:name="profile-photo"
+      />
+    </div>
+  </div>
+
+  <div class="wrap">
+    <dl class="facts" aria-label={t("hero_facts_label")}>
+      {facts.map((fact) => (
+        <div class="fact">
+          <dt>{fact.label}</dt>
+          <dd>{fact.value}</dd>
+        </div>
+      ))}
+    </dl>
   </div>
 </section>
 
 <style>
-  /* ============================
-        HERO BASE
-  ============================ */
   .hero {
-    position: relative;
-    min-height: 100vh;
-    padding-top: 5rem;
-    display: flex;
-    align-items: center;
-    overflow: hidden;
-    background: hsl(var(--background));
-  }
-
-  .hero-container {
-    width: 100%;
-    max-width: 1240px;
-    margin: 0 auto;
-    padding: 0 1rem;
-    position: relative;
-    z-index: 10;
+    padding-block: clamp(var(--s-7), 7vw, var(--s-9)) var(--s-8);
   }
 
   .hero-grid {
     display: grid;
-    /* Grid items default to min-width: auto, so without an explicit track
-       size the single implicit mobile column sizes itself to the hero
-       title's unwrapped intrinsic width (a long phrase at a large display
-       font) instead of letting it wrap -- causing real horizontal overflow,
-       not just "big text". minmax(0, 1fr) is the standard fix. */
     grid-template-columns: minmax(0, 1fr);
-    gap: 4rem;
+    gap: var(--s-7);
     align-items: center;
   }
 
-  @media (min-width: 1024px) {
+  @media (min-width: 960px) {
     .hero-grid {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 5rem;
-    }
-  }
-
-  /* ============================
-        BACKGROUND BLOBS
-  ============================ */
-  .hero-bg {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-  }
-
-  .blob {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(80px);
-    opacity: 0.15;
-  }
-
-  .blob-right {
-    top: 0;
-    right: 0;
-    width: 600px;
-    height: 600px;
-    background: hsl(var(--primary));
-    transform: translate(35%, -25%);
-  }
-
-  .blob-left {
-    bottom: 0;
-    left: 0;
-    width: 500px;
-    height: 500px;
-    background: hsl(var(--purple));
-    transform: translate(-30%, 25%);
-  }
-
-  /* ============================
-        TEXT AREA
-  ============================ */
-  .hero-text {
-    opacity: 0;
-    transform: translateX(-50px);
-  }
-
-  .hero-paragraphs {
-    display: block;
-    margin-bottom: 1.5rem;
-  }
-
-  @media (min-width: 768px) {
-    .hero-paragraphs {
-      display: block;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+      gap: var(--s-8);
     }
   }
 
   .hero-title {
-    font-family: var(--font-display);
-    letter-spacing: 0.02em;
-    font-size: 2.25rem;
+    display: grid;
+    gap: var(--s-4);
+    margin-bottom: var(--s-6);
+  }
+
+  .hero-name {
+    font-size: var(--text-display);
     font-weight: 800;
-    line-height: 1.1;
-    margin-bottom: 1.5rem;
-    color: hsl(var(--foreground));
-    /* --font-display (Press Start 2P) renders individual words much wider
-       than a normal typeface -- without this, a single long word can
-       overflow its container on narrow screens instead of wrapping. */
-    overflow-wrap: break-word;
-    word-break: break-word;
+    font-stretch: 118%;
+    line-height: 0.95;
+    letter-spacing: -0.035em;
   }
 
-  @media (min-width: 768px) {
-    .hero-title {
-      font-size: 4.5rem;
-    }
-  }
-
-  .hero-buttons {
-    display: flex;
-    flex-direction: column;
-    flex-wrap: wrap;
-    gap: 1rem;
-  }
-  .hero-buttons > div {
-    display: flex;
-    gap: 1rem;
-  }
-
-  .btn-primary {
-    background: hsl(var(--primary));
-    color: hsl(var(--primary-foreground));
-    padding: 0.9rem 1.5rem;
-    border-radius: 0.75rem;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    border: none;
-    box-shadow: 0px 5px 20px hsl(var(--primary) / 0.35);
-    cursor: pointer;
-    text-decoration: none;
-  }
-
-  .btn-outline {
-    background: hsl(var(--card) / 0.35);
-    padding: 0.9rem 1.5rem;
-    border-radius: 0.75rem;
-    border: 1px solid hsl(var(--border) / 0.7);
-    color: hsl(var(--foreground));
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    text-decoration: none;
-    backdrop-filter: blur(4px);
-  }
-
-  /* Read-more specific styling */
-  .btn-readmore {
-    --readmore-bg: transparent;
-    --readmore-hover-bg: rgba(255,255,255,0.04);
-    --readmore-border: rgba(255,255,255,0.06);
-    padding: 0.7rem 1rem;
-    gap: 0.6rem;
-    align-items: center;
-    transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
-    white-space: nowrap;
-    max-width: fit-content;
-    margin-bottom: 2rem;
-  }
-
-  .btn-readmore:hover {
-    transform: translateY(-3px);
-    background: var(--readmore-hover-bg);
-    border-color: var(--readmore-border);
-    box-shadow: 0 8px 24px rgba(0,0,0,0.45);
-  }
-
-  .btn-readmore .icon-left,
-  .btn-readmore .icon-right {
-    width: 16px;
-    height: 16px;
-    color: hsl(var(--primary));
-    flex: 0 0 auto;
-  }
-
-  .btn-readmore .readmore-label {
+  .hero-role {
+    font-size: var(--text-xl);
     font-weight: 600;
-    color: hsl(var(--foreground));
-    display: inline-block;
+    font-stretch: 100%;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
   }
 
-  .btn-readmore .icon-right {
-    opacity: 0.85;
-    transform: translateX(0);
-    transition: transform 0.14s ease;
+  .hero-lead {
+    max-width: 36rem;
+    font-size: var(--text-lg);
+    line-height: 1.55;
+    color: var(--muted);
+    margin-bottom: var(--s-6);
   }
 
-  .btn-readmore:hover .icon-right {
-    transform: translateX(4px);
-  }
-
-  .icon-sm {
-    width: 18px;
-    height: 18px;
-  }
-
-  .hero-stats {
-    margin-top: 3rem;
+  .hero-actions {
     display: flex;
-    gap: 2.5rem;
-    color: hsl(var(--muted-foreground));
+    flex-wrap: wrap;
+    gap: var(--s-3);
+    margin-bottom: var(--s-4);
   }
 
-  .stat-number {
-    font-family: var(--font-display);
-    letter-spacing: 0.02em;
-    font-size: 2rem;
-    color: hsl(var(--foreground));
-    font-weight: 700;
+  .hero-links {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--s-5);
   }
 
-  .stat-label {
-    font-size: 0.9rem;
-  }
-
-  /* ============================
-        IMAGE FRAME
-  ============================ */
-  .hero-image {
-    position: relative;
-    opacity: 0;
-    transform: scale(0.95);
-  }
-
-  .image-frame {
-    position: relative;
-    border-radius: 1.25rem;
-    overflow: hidden;
-    border: 1px solid hsl(var(--border) / 0.7);
-    aspect-ratio: 4/5;
-    max-width: 22rem;
-    margin: 0 auto;
-  }
-
-  .img-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, hsl(var(--background) / 0.7), transparent);
-    z-index: 10;
-  }
-
-  .floating-badge {
-    position: absolute;
-    bottom: 1.5rem;
-    left: 1.5rem;
-    right: 1.5rem;
-    padding: 1rem;
-    background: rgba(0, 0, 0, 0.4);
-    backdrop-filter: blur(8px);
-    border-radius: 0.75rem;
-    border: 1px solid hsl(var(--border) / 0.7);
-    z-index: 20;
-  }
-
-  .badge-label {
-    font-family: monospace;
-    font-size: 0.75rem;
-    color: hsl(var(--primary));
-    margin-bottom: 0.25rem;
-  }
-
-  .badge-text {
-    color: white;
-    font-size: 0.9rem;
-    font-weight: 500;
-  }
-
-  .image-bg {
-    position: absolute;
-    inset: -1rem;
-    background: linear-gradient(45deg, hsl(var(--primary)), hsl(var(--purple)));
-    opacity: 0.5;
-    filter: blur(40px);
-    border-radius: 1.5rem;
-    z-index: -10;
-  }
-
-  /* ============================
-        ANIMATIONS
-  ============================ */
-  @keyframes slide-in-left {
-    from {
-      opacity: 0;
-      transform: translateX(-50px);
-    }
-    to {
-      opacity: 1;
-      transform: translateX(0);
+  @media (max-width: 479px) {
+    .hero-actions .btn {
+      flex: 1 1 100%;
     }
   }
 
-  @keyframes fade-in {
-    from {
-      opacity: 0;
-      transform: scale(0.95);
-    }
-    to {
-      opacity: 1;
-      transform: scale(1);
-    }
+  /* ---------- Photo: the page's one authored entrance ---------- */
+  .hero-photo {
+    justify-self: center;
+    width: min(100%, 26rem);
   }
 
-  .animate-slide-in-left {
-    animation: slide-in-left 0.8s ease-out forwards;
-  }
-
-  .animate-fade-in {
-    animation: fade-in 0.8s ease-out 0.2s forwards;
-  }
-
-  /* ============================
-        GRADIENT TEXT
-  ============================ */
-  .text-gradient {
-    background: linear-gradient(90deg, #6366f1, #a855f7, #ec4899);
-    -webkit-background-clip: text;
-    color: transparent;
-  }
-
-  /* Real image inside frame */
-  .real-image {
-    display: block;
+  .photo {
     width: 100%;
-    height: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
     object-fit: cover;
+    object-position: 45% 30%;
+    border-radius: var(--radius);
+    background: var(--ink-2);
   }
 
-  /* Center the image horizontally within the frame */
-  .centered-image {
-    margin-left: auto;
-    margin-right: auto;
-    position: relative;
-    left: 0;
-    right: 0;
+  @media (max-width: 959px) {
+    .hero-photo {
+      order: -1;
+      justify-self: start;
+      width: min(62%, 15rem);
+    }
+
+    .photo {
+      aspect-ratio: 1;
+      object-position: 45% 20%;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .photo {
+      animation: photo-reveal 900ms var(--ease-out) 120ms both;
+    }
+
+    @keyframes photo-reveal {
+      from {
+        clip-path: inset(100% 0 0 0 round var(--radius));
+        transform: translateY(12px);
+      }
+      to {
+        clip-path: inset(0 0 0 0 round var(--radius));
+        transform: none;
+      }
+    }
+  }
+
+  /* ---------- Facts ledger ---------- */
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-5) var(--s-5);
+    margin-top: clamp(var(--s-7), 6vw, var(--s-8));
+  }
+
+  @media (min-width: 960px) {
+    .facts {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .fact {
+    padding-top: var(--s-3);
+    border-top: 1.5px solid var(--ink);
+  }
+
+  .fact dt {
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: var(--s-1);
+  }
+
+  .fact dd {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    line-height: 1.4;
   }
 </style>

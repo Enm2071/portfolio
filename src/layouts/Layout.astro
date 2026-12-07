@@ -1,5 +1,6 @@
 ---
 import { ClientRouter } from "astro:transitions";
+import "../styles/global.css";
 import profileImage from "../assets/images/enm.jpeg";
 import { getLangFromUrl, useTranslations } from "../i18n/utils";
 import { supportedLangs } from "../i18n/ui";
@@ -26,10 +27,11 @@ const pageTitle = title ?? t("site_title");
 const pageDescription = description ?? t("site_description");
 const ogImage = image ?? new URL(profileImage.src, Astro.site).toString();
 // Only the default profile photo (a local, build-time-processed asset) has
-// known dimensions -- per-project images are external Unsplash URLs whose
-// real dimensions we don't have, so og:image:width/height are omitted for
-// those rather than sent wrong (a mismatched size fails OG image validators
-// silently rather than erroring, which is worse than just omitting it).
+// known dimensions -- if a caller passes its own image URL, its real size
+// is unknown here, so og:image:width/height are omitted rather than sent
+// wrong (a mismatched size fails OG image validators silently rather than
+// erroring, which is worse than just omitting it). Project pages currently
+// use the default photo: their covers are drawn in HTML/CSS, not images.
 const ogImageWidth = image ? undefined : profileImage.width;
 const ogImageHeight = image ? undefined : profileImage.height;
 
@@ -52,7 +54,7 @@ const personSchema = {
 	name: "Ernesto Nuñez Marrero",
 	url: Astro.site?.toString(),
 	image: ogImage,
-	jobTitle: lang === "es" ? "Desarrollador Full Stack" : "Full Stack Developer",
+	jobTitle: lang === "es" ? "Desarrollador Full Stack Senior" : "Senior Full Stack Developer",
 	email: "mailto:enm2071@gmail.com",
 	sameAs: ["https://www.linkedin.com/in/ernesto-nunez-marrero/"],
 	address: {
@@ -96,9 +98,11 @@ const jsonLdGraph = {
 <html lang={lang}>
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="theme-color" content="#111418" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="theme-color" content="#f4f6f4" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+		<link rel="preload" href="/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin />
 		<meta name="generator" content={Astro.generator} />
 
 		<title>{pageTitle}</title>
@@ -132,162 +136,11 @@ const jsonLdGraph = {
 
 		<script type="application/ld+json" set:html={JSON.stringify(jsonLdGraph)} />
 
-		<link rel="preconnect" href="https://fonts.googleapis.com" />
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link
-			rel="stylesheet"
-			href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
-		/>
 		<ClientRouter />
 	</head>
 	<body>
+		<a class="skip-link" href="#main">{t("skip_to_content")}</a>
 		<slot />
 	</body>
 </html>
 
-<style>
-	html {
-		scroll-behavior: smooth;
-	}
-
-	/* ================================
-   VARIABLES (THEME SYSTEM)
-================================= */
-
-	:root {
-		/* Dark Charcoal Background */
-		--background: 220 15% 8%; /* #111418 */
-		--foreground: 210 20% 98%; /* #f8fafc */
-
-		/* Glassy Cards */
-		--card: 220 15% 12%;
-		--card-foreground: 210 20% 98%;
-
-		--popover: 220 15% 12%;
-		--popover-foreground: 210 20% 98%;
-
-		/* Electric Blue Accent */
-		--primary: 217 91% 60%; /* #3b82f6 */
-		--primary-foreground: 210 20% 98%;
-
-		/* Secondary Accent (Purple) */
-		--purple: 270 95% 66%; /* ~ #a855f7 */
-
-		--secondary: 220 15% 18%;
-		--secondary-foreground: 210 20% 98%;
-
-		--muted: 220 15% 18%;
-		--muted-foreground: 215 15% 65%;
-
-		--accent: 217 91% 60%;
-		--accent-foreground: 210 20% 98%;
-
-		--destructive: 0 63% 31%;
-		--destructive-foreground: 210 40% 98%;
-
-		--border: 220 15% 20%;
-		--input: 220 15% 20%;
-		--ring: 217 91% 60%;
-
-		--radius: 0.5rem;
-
-		--font-sans: "Inter", sans-serif;
-		--font-mono: "JetBrains Mono", monospace;
-		--font-display: "Press Start 2P", var(--font-sans);
-
-		--radius-sm: calc(var(--radius) - 4px);
-		--radius-md: calc(var(--radius) - 2px);
-		--radius-lg: var(--radius);
-	}
-
-	/* ================================
-   BASE STYLES
-================================= */
-
-	* {
-		border-color: hsl(var(--border));
-	}
-
-	body {
-		font-family: var(--font-sans);
-		-webkit-font-smoothing: antialiased;
-		background-color: hsl(var(--background));
-		color: hsl(var(--foreground));
-		margin: 0;
-		padding: 0;
-	}
-
-	.font-display {
-		font-family: var(--font-display);
-		letter-spacing: 0.04em;
-	}
-
-	/* ================================
-   UTILITIES (REPLACEMENT FOR TAILWIND)
-================================= */
-
-	/* Gradient Text */
-	.text-gradient {
-		background: linear-gradient(to right, #60a5fa, #a855f7);
-		-webkit-background-clip: text;
-		color: transparent;
-	}
-
-	/* Glass Card */
-	.glass-card {
-		background-color: hsl(var(--card) / 0.5);
-		backdrop-filter: blur(12px);
-		-webkit-backdrop-filter: blur(12px);
-		border: 1px solid rgba(255, 255, 255, 0.1);
-	}
-
-	/* Background helpers */
-	.bg-background {
-		background-color: hsl(var(--background));
-	}
-
-	.bg-card {
-		background-color: hsl(var(--card));
-	}
-
-	.bg-primary {
-		background-color: hsl(var(--primary));
-	}
-
-	.bg-secondary {
-		background-color: hsl(var(--secondary));
-	}
-
-	/* Text helpers */
-	.text-foreground {
-		color: hsl(var(--foreground));
-	}
-
-	.text-primary {
-		color: hsl(var(--primary));
-	}
-
-	.text-muted-foreground {
-		color: hsl(var(--muted-foreground));
-	}
-
-	/* Border helpers */
-	.border-primary {
-		border-color: hsl(var(--primary));
-	}
-
-	.border-muted {
-		border-color: hsl(var(--muted));
-	}
-
-	/* Radius helpers */
-	.radius-sm {
-		border-radius: var(--radius-sm);
-	}
-	.radius-md {
-		border-radius: var(--radius-md);
-	}
-	.radius-lg {
-		border-radius: var(--radius-lg);
-	}
-</style>
