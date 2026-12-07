@@ -179,25 +179,47 @@ const items = projects.map((p) => ({
       background-size: 100% 1.5px;
     }
 
-    /* the cover "explodes" its layers a little, like an exploded view */
-    .card:hover :global(.cover-nodes) {
-      transform: translateX(4px);
+    /* the diagram "lights up": the cover lifts a touch and its spine and
+       layer nodes fill with the accent, top to bottom. Nothing moves
+       sideways, so the chips stay aligned with their layer labels. */
+    .card :global(.cover) {
+      transition:
+        transform var(--dur-base) var(--ease-out),
+        box-shadow var(--dur-base) var(--ease-out);
     }
 
-    .card :global(.cover-nodes) {
-      transition: transform var(--dur-slow) var(--ease-out);
+    .card:hover :global(.cover) {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-drop);
     }
 
-    .card:hover :global(.cover-layer:nth-child(2) .cover-nodes) {
-      transform: translateX(10px);
+    .card :global(.cover-layers)::before {
+      transition: opacity var(--dur-base) var(--ease-out);
     }
 
-    .card:hover :global(.cover-layer:nth-child(3) .cover-nodes) {
-      transform: translateX(16px);
+    .card:hover :global(.cover-layers)::before {
+      opacity: 1;
     }
 
-    .card:hover :global(.cover-layer:nth-child(n + 4) .cover-nodes) {
-      transform: translateX(22px);
+    .card :global(.cover-layer)::before {
+      transition: background-color var(--dur-fast) var(--ease-out);
+      transition-delay: calc(var(--i) * 45ms);
+    }
+
+    .card:hover :global(.cover-layer)::before {
+      background-color: var(--on-field-accent);
+    }
+
+    .card:active :global(.cover) {
+      transform: translateY(-1px);
+      transition-duration: var(--dur-press);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card:hover :global(.cover),
+    .card:active :global(.cover) {
+      transform: none;
     }
   }
 
