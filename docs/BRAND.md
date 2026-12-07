@@ -1,4 +1,4 @@
-# Brand: Ernesto Nuñez
+# Brand: Ernesto Núñez
 
 The site is a senior engineer's portfolio. Its readers are recruiters, hiring
 managers and founders, mostly in daylight on a laptop between other tabs, or
@@ -29,7 +29,7 @@ logo, blue CTA, glass cards, purple glow, Unsplash photos, metric strip).
   works as favicon (`public/favicon.svg`), Apple touch icon
   (`public/apple-touch-icon.png`, 180px, generated from the SVG) and inline
   (`src/components/Logo.astro`).
-- **Wordmark**: "Ernesto Nuñez" in the brand face at the wide display width.
+- **Wordmark**: "Ernesto Núñez" in the brand face at the wide display width.
 - On navy fields the tile inverts (white tile, navy letters, teal tilde).
 
 ## Color

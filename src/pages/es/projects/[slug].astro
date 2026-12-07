@@ -10,7 +10,7 @@ const { slug } = Astro.params;
 const t = useTranslations("es");
 const meta = getProjectBySlug(slug as string);
 const projectTitle = meta ? t(`${meta.i18nKey}_title` as Parameters<typeof t>[0]) : undefined;
-const pageTitle = meta ? `${projectTitle} — Ernesto Nuñez Marrero` : t("project_detail_not_found_title");
+const pageTitle = meta ? `${projectTitle} — Ernesto Núñez Marrero` : t("project_detail_not_found_title");
 const pageDescription = meta ? t(`${meta.i18nKey}_description` as Parameters<typeof t>[0]) : undefined;
 
 const breadcrumbs = meta

@@ -19,13 +19,13 @@ export const ui = {
     /* ============================
         SEO (Layout.astro defaults)
     ============================ */
-    site_title: "Ernesto Nuñez Marrero — Desarrollador Full Stack Senior",
+    site_title: "Ernesto Núñez Marrero — Desarrollador Full Stack Senior",
     site_description:
-      "Portafolio de Ernesto Nuñez Marrero, desarrollador Full Stack Senior con más de 8 años de experiencia en React, Next.js, Node.js, .NET y AWS, radicado en Santo Domingo, República Dominicana.",
-    about_page_title: "Sobre mí — Ernesto Nuñez Marrero",
+      "Portafolio de Ernesto Núñez Marrero, desarrollador Full Stack Senior con más de 8 años de experiencia en React, Next.js, Node.js, .NET y AWS, radicado en Santo Domingo, República Dominicana.",
+    about_page_title: "Sobre mí — Ernesto Núñez Marrero",
     about_page_description:
-      "Conoce a Ernesto Nuñez Marrero: más de 8 años como desarrollador Full Stack en React, Next.js, Node.js y arquitecturas cloud-native en AWS. Experiencia, enfoque y trayectoria.",
-    profile_photo_alt: "Ernesto Nuñez Marrero, desarrollador Full Stack en Santo Domingo, República Dominicana",
+      "Conoce a Ernesto Núñez Marrero: más de 8 años como desarrollador Full Stack en React, Next.js, Node.js y arquitecturas cloud-native en AWS. Experiencia, enfoque y trayectoria.",
+    profile_photo_alt: "Ernesto Núñez Marrero, desarrollador Full Stack en Santo Domingo, República Dominicana",
     breadcrumb_home: "Inicio",
     breadcrumb_about: "Sobre mí",
     breadcrumb_projects: "Proyectos",
@@ -38,7 +38,7 @@ export const ui = {
     nav_projects: "Proyectos",
     nav_contact: "Contacto",
     nav_menu: "Menú",
-    nav_home_label: "Ernesto Nuñez, inicio",
+    nav_home_label: "Ernesto Núñez, inicio",
     nav_lang_switch: "EN",
     nav_lang_switch_label: "Read this page in English",
     skip_to_content: "Saltar al contenido",
@@ -101,66 +101,79 @@ export const ui = {
     project_1_description:
       "Desarrollo de módulos escalables y optimización de servicios usando Next.js, React, Node.js y microservicios. Implementación de interfaces y mejoras de rendimiento para la plataforma Thryv.",
     project_1_domain: "Pagos y SaaS",
+    project_1_summary: "Módulos Next.js escalables y optimización de servicios sobre React, Node.js y microservicios.",
 
     project_2_title: "Migración de Flask a GraphQL",
     project_2_description:
       "Reestructuración completa de servicios, migrándolos de Flask a GraphQL. Mejoras significativas en rendimiento, reducción de latencia y creación de pruebas automatizadas para garantizar estabilidad.",
     project_2_domain: "Modernización de APIs",
+    project_2_summary: "Migración de servicios Flask a GraphQL, con menor latencia y pruebas automatizadas.",
 
     project_3_title: "Extensión WordPress con Micro-Frontends",
     project_3_description:
       "Construcción de una extensión avanzada para WordPress con arquitectura micro-frontend, permitiendo gestionar campañas, logos, landing pages y automatizaciones.",
     project_3_domain: "Herramientas de marketing",
+    project_3_summary: "Extensión de WordPress con micro-frontends para campañas, logos, landing pages y automatizaciones.",
 
     project_4_title: "Portal Administrativo para Gestión de Usuarios",
     project_4_description:
       "Desarrollo de un portal administrativo con React, Redux y .NET Core para gestionar reportes, perfiles, servicios integrados y módulos avanzados del sistema.",
     project_4_domain: "Administración interna",
+    project_4_summary: "Portal en React, Redux y .NET Core para reportes, perfiles de usuario y servicios integrados.",
 
     project_5_title: "App Móvil de Reservaciones Premium",
     project_5_description:
       "Aplicación móvil para clientes premium de bancos dominicanos con soporte multilenguaje, pagos integrados y administración de reservaciones en aeropuertos.",
     project_5_domain: "Banca",
+    project_5_summary: "App móvil para clientes de banca premium: reservaciones en aeropuertos, pagos y multilenguaje.",
 
     project_6_title: "Plataforma Web y Móvil de Peajes",
     project_6_description:
       "Sistema web y móvil para gestión de peajes en RD: perfiles, recargas, reportes, ERP integrado y apps nativas para iOS/Android.",
     project_6_domain: "Sector público",
+    project_6_summary: "Gestión de peajes en RD: perfiles, recargas, reportes, ERP integrado y apps para iOS y Android.",
 
     project_7_title: "Migración de Backend a GraphQL (Django)",
     project_7_description:
       "Modernización de un backend hacia una API GraphQL sobre Django: diseño de esquema, resolución de queries/mutations y suite de pruebas con pytest para asegurar estabilidad y evolutividad.",
     project_7_domain: "Modernización de APIs",
+    project_7_summary: "API GraphQL sobre Django: diseño de esquema, queries y mutations, y suite de pruebas con pytest.",
 
     project_8_title: "Sistema de Gestión de Consultorio Médico",
     project_8_description:
       "Aplicación para administrar pacientes, citas y facturación con autenticación segura (Cognito) y backend serverless en AWS. Integración de pagos con Stripe y sincronización de datos con DynamoDB y Lambda, con experiencia de escritorio mediante Electron.",
     project_8_domain: "Salud",
+    project_8_summary: "Pacientes, citas y facturación sobre un backend serverless en AWS, con Stripe y app de escritorio.",
 
     project_9_title: "Gestión de Seguros Empresariales (EE. UU.)",
     project_9_description:
       "Plataforma para administrar pólizas, cotizaciones y renovaciones para empresas en Estados Unidos, con paneles operativos y flujos de aprobación. Frontend en React y backend en .NET/C#, integrando servicios en AWS para escalabilidad y seguridad.",
     project_9_domain: "Seguros",
+    project_9_summary: "Pólizas, cotizaciones y renovaciones para empresas de EE. UU., con paneles y flujos de aprobación.",
 
     project_10_title: "Proyfin — Plataforma Personal de Finanzas",
     project_10_description:
       "Desarrollo full-stack de una app de finanzas personales con seguimiento de ingresos/gastos, categorización asistida por IA (OpenAI) y recordatorios de deudas. Automatización de resúmenes quincenales por correo y conciliación de pagos con flujos n8n, suscripciones con Stripe, PWA con notificaciones push y suite de pruebas (Jest + Playwright) sobre Neon Postgres.",
     project_10_domain: "Finanzas personales",
+    project_10_summary: "Finanzas personales con categorización asistida por IA, automatizaciones n8n, Stripe y PWA.",
 
     project_11_title: "Alianca ERP — Plataforma Multi-Tenant para PYMEs",
     project_11_description:
       "Construcción del ERP multi-tenant de Alianca desde cero: autenticación real con AWS Cognito y URLs por tenant, módulos de Contactos, Ingresos y Contabilidad, y una capa de hooks compartidos (paginación, CRUD, ordenamiento) reutilizada en todos los módulos para acelerar el desarrollo. Implementación fiel al sistema de diseño en Figma, incluyendo soporte completo de modo claro/oscuro.",
     project_11_domain: "ERP para PYMEs",
+    project_11_summary: "ERP multi-tenant desde cero: Cognito, módulos de Contactos, Ingresos y Contabilidad, y hooks compartidos.",
 
     project_12_title: "Alianca Reportes — Facturación y Reportes Fiscales DGII",
     project_12_description:
       "Plataforma de facturación electrónica y reportes fiscales (606/607) para República Dominicana. Motor de extracción de facturas con AWS Textract y aprendizaje incremental de plantillas, backend serverless (Cognito, DynamoDB, S3, EventBridge, SQS, Lambda), cobros recurrentes con Stripe y autenticación con Google OAuth.",
     project_12_domain: "Facturación fiscal",
+    project_12_summary: "Facturación electrónica y reportes 606/607 de la DGII, con extracción de facturas vía AWS Textract.",
 
     project_13_title: "Plataforma de Rifas — Verificación Manual de Pagos",
     project_13_description:
       "Plataforma de rifas en producción para un concesionario dominicano: reserva de números con expiración automática, reporte de comprobantes de transferencia con revisión manual, programa de referidos con detección de ciclos anti-fraude, y panel admin con KPIs, notificaciones push y confirmaciones automáticas por correo. Infraestructura propia en VPS (Postgres con SSL forzado, MinIO con credenciales de acceso limitadas, fail2ban) y respaldos semanales automatizados con n8n.",
     project_13_domain: "Rifas en línea",
+    project_13_summary: "Rifas para un concesionario: reserva de números con expiración, revisión manual de pagos y referidos.",
 
     /* ============================
         PROJECT DETAIL PAGE
@@ -185,7 +198,7 @@ export const ui = {
     about_page_based_in_value: "Santo Domingo, República Dominicana",
 
     about_paragraph1:
-      "Soy un desarrollador de software con más de 8 años de experiencia transformando ideas complejas en soluciones digitales elegantes, funcionales y orientadas al usuario. Mi especialidad es el desarrollo frontend con tecnologías como ReactJS, Next.js, React Native, TypeScript y JavaScript, lo que me permite crear interfaces modernas, escalables y de alto rendimiento. A nivel backend, cuento con experiencia intermedia en Node.js, .NET y Python, además de integrar servicios y arquitecturas basadas en AWS.",
+      "Soy un desarrollador de software con más de 8 años de experiencia transformando ideas complejas en soluciones digitales elegantes, funcionales y orientadas al usuario, en plataformas web, móviles, de escritorio y de pagos. En el frontend trabajo con React, Next.js, React Native, TypeScript y JavaScript para crear interfaces modernas, escalables y de alto rendimiento. En el backend tengo experiencia profunda en Node.js y Python, experiencia práctica en .NET/C#, y diseño APIs GraphQL y REST sobre arquitecturas nativas de la nube en AWS: serverless, en contenedores, orientadas a eventos y de microservicios.",
 
     about_paragraph2:
       "Mi trabajo se fundamenta en buenas prácticas, patrones de diseño, APIs eficientes y estrategias de pruebas robustas que garantizan calidad y confiabilidad en cada proyecto. Me caracterizo por combinar autonomía técnica con una colaboración efectiva en equipos multidisciplinarios, siempre enfocado en construir productos que generen impacto real y resultados sostenibles.",
@@ -252,8 +265,11 @@ export const ui = {
       "Creo que el software debe ser tan agradable de leer como de usar. Mi enfoque prioriza claridad, performance y mantenibilidad a largo plazo.",
 
     about_page_method_1_title: "Rendimiento primero",
-    about_page_method_1_description:
-      "Optimizando el render crítico y apuntando a puntajes Lighthouse cercanos a 100/100.",
+    // TODO(lighthouse): placeholder until the owner measures the deployed
+    // preview. Put the real Lighthouse numbers in this one sentence (and in
+    // the matching `en` key). No scores are claimed until then.
+    about_page_performance_claim:
+      "Optimizo la ruta crítica de renderizado para que las páginas carguen rápido.",
 
     about_page_method_2_title: "Diseño escalable",
     about_page_method_2_description:
@@ -320,13 +336,13 @@ export const ui = {
     /* ============================
         SEO (Layout.astro defaults)
     ============================ */
-    site_title: "Ernesto Nuñez Marrero — Senior Full Stack Developer",
+    site_title: "Ernesto Núñez Marrero — Senior Full Stack Developer",
     site_description:
-      "Portfolio of Ernesto Nuñez Marrero, a Senior Full Stack developer with 8+ years of experience in React, Next.js, Node.js, .NET, and AWS, based in Santo Domingo, Dominican Republic.",
-    about_page_title: "About me — Ernesto Nuñez Marrero",
+      "Portfolio of Ernesto Núñez Marrero, a Senior Full Stack developer with 8+ years of experience in React, Next.js, Node.js, .NET, and AWS, based in Santo Domingo, Dominican Republic.",
+    about_page_title: "About me — Ernesto Núñez Marrero",
     about_page_description:
-      "Meet Ernesto Nuñez Marrero: a Full Stack developer with 8+ years of experience building with React, Next.js, Node.js, and AWS cloud-native architectures. Experience, approach, and background.",
-    profile_photo_alt: "Ernesto Nuñez Marrero, Full Stack developer in Santo Domingo, Dominican Republic",
+      "Meet Ernesto Núñez Marrero: a Full Stack developer with 8+ years of experience building with React, Next.js, Node.js, and AWS cloud-native architectures. Experience, approach, and background.",
+    profile_photo_alt: "Ernesto Núñez Marrero, Full Stack developer in Santo Domingo, Dominican Republic",
     breadcrumb_home: "Home",
     breadcrumb_about: "About me",
     breadcrumb_projects: "Projects",
@@ -339,7 +355,7 @@ export const ui = {
     nav_projects: "Projects",
     nav_contact: "Contact",
     nav_menu: "Menu",
-    nav_home_label: "Ernesto Nuñez, home",
+    nav_home_label: "Ernesto Núñez, home",
     nav_lang_switch: "ES",
     nav_lang_switch_label: "Leer esta página en español",
     skip_to_content: "Skip to content",
@@ -402,66 +418,79 @@ export const ui = {
     project_1_description:
       "Development of scalable Next.js modules and service optimizations using React, Node.js, and a microservices architecture. Enhanced UI performance and user experience across the platform.",
     project_1_domain: "Payments and SaaS",
+    project_1_summary: "Scalable Next.js modules and service optimizations on React, Node.js and microservices.",
 
     project_2_title: "Flask to GraphQL Migration",
     project_2_description:
       "Complete service migration from Flask to GraphQL, achieving improved response times, optimized data retrieval, and fully automated testing coverage.",
     project_2_domain: "API modernization",
+    project_2_summary: "Migrated Flask services to GraphQL, with faster responses and automated test coverage.",
 
     project_3_title: "WordPress Extension with Micro-Frontend Architecture",
     project_3_description:
       "Advanced WordPress extension supporting email campaigns, logo builders, landing pages, and automation—powered by a robust micro-frontend architecture.",
     project_3_domain: "Marketing tools",
+    project_3_summary: "Micro-frontend WordPress extension for email campaigns, logo builders, landing pages and automation.",
 
     project_4_title: "Administrative Portal for User & Reporting Management",
     project_4_description:
       "Administrative portal built with React, Redux, and .NET Core for managing reports, user profiles, integrated services, and advanced modules.",
     project_4_domain: "Back office",
+    project_4_summary: "React, Redux and .NET Core portal for reports, user profiles and integrated services.",
 
     project_5_title: "Premium Reservation Mobile App",
     project_5_description:
       "Mobile app for premium banking clients with multi-language support, secure payments, and reservation management for VIP airport lounges.",
     project_5_domain: "Banking",
+    project_5_summary: "Mobile app for premium banking clients: VIP airport lounge reservations, payments, multiple languages.",
 
     project_6_title: "Web & Mobile Toll Management Platform",
     project_6_description:
       "Comprehensive toll system with user profiles, balance management, recharge features, reporting, ERP integration, and mobile apps for iOS/Android.",
     project_6_domain: "Public sector",
+    project_6_summary: "Toll management with profiles, recharges, reporting, ERP integration and iOS/Android apps.",
 
     project_7_title: "Backend to GraphQL Migration (Django)",
     project_7_description:
       "Modernized a backend into a Django-based GraphQL API: schema design, query/mutation resolvers, and a pytest test suite to ensure stability and long-term maintainability.",
     project_7_domain: "API modernization",
+    project_7_summary: "Django GraphQL API: schema design, query and mutation resolvers, and a pytest suite.",
 
     project_8_title: "Medical Clinic Management System",
     project_8_description:
       "Application to manage patients, appointments, and billing with secure authentication (Cognito) and an AWS serverless backend. Stripe payments integration and data synchronization with DynamoDB and Lambda, delivered as a desktop experience via Electron.",
     project_8_domain: "Healthcare",
+    project_8_summary: "Patients, appointments and billing on a serverless AWS backend, with Stripe and an Electron desktop app.",
 
     project_9_title: "US Business Insurance Management",
     project_9_description:
       "Platform to manage policies, quotes, and renewals for US businesses, with operational dashboards and approval workflows. React frontend and .NET/C# backend, integrating AWS services for scalability and security.",
     project_9_domain: "Insurance",
+    project_9_summary: "Policies, quotes and renewals for US businesses, with operational dashboards and approval workflows.",
 
     project_10_title: "Proyfin — Personal Finance Platform",
     project_10_description:
       "Full-stack development of a personal finance app with income/expense tracking, AI-assisted categorization (OpenAI), and debt reminders. Automated biweekly email summaries and payment reconciliation via n8n workflows, Stripe subscriptions, a PWA with push notifications, and a full test suite (Jest + Playwright) on Neon Postgres.",
     project_10_domain: "Personal finance",
+    project_10_summary: "Personal finance app with AI-assisted categorization, n8n automations, Stripe subscriptions and a PWA.",
 
     project_11_title: "Alianca ERP — Multi-Tenant Platform for SMBs",
     project_11_description:
       "Built Alianca's multi-tenant ERP from the ground up: real authentication with AWS Cognito and per-tenant URL scoping, Contacts/Income/Accounting modules, and a shared hooks layer (pagination, CRUD, sorting) reused across every module to speed up development. Pixel-accurate implementation of the Figma design system, including full light/dark mode support.",
     project_11_domain: "SMB ERP",
+    project_11_summary: "Multi-tenant ERP from scratch: Cognito auth, Contacts/Income/Accounting modules and shared hooks.",
 
     project_12_title: "Alianca Reportes — DGII Invoicing & Tax Reports",
     project_12_description:
       "Electronic invoicing and tax reporting platform (606/607) for the Dominican Republic. Invoice extraction engine built on AWS Textract with incremental template learning, a serverless backend (Cognito, DynamoDB, S3, EventBridge, SQS, Lambda), recurring billing with Stripe, and Google OAuth authentication.",
     project_12_domain: "Tax and invoicing",
+    project_12_summary: "DGII e-invoicing and 606/607 tax reports, with invoice extraction built on AWS Textract.",
 
     project_13_title: "Raffle Platform — Manual Payment Verification",
     project_13_description:
       "Production raffle platform for a Dominican car dealership: ticket reservation with automatic expiration, bank-transfer proof reporting with manual review, a referral program with anti-fraud cycle detection, and an admin panel with KPIs, push notifications, and automatic email confirmations. Self-hosted infrastructure on a VPS (SSL-enforced Postgres, scoped MinIO credentials, fail2ban) with automated weekly backup reports via n8n.",
     project_13_domain: "Online raffles",
+    project_13_summary: "Raffle platform for a car dealership: expiring ticket holds, manual payment review, anti-fraud referrals.",
 
     /* ============================
         PROJECT DETAIL PAGE
@@ -486,7 +515,7 @@ export const ui = {
     about_page_based_in_value: "Santo Domingo, Dominican Republic",
 
     about_paragraph1:
-      "I am a software developer with over 8 years of experience transforming complex ideas into elegant, functional, and user-centered digital solutions. My specialization is frontend development with technologies such as ReactJS, Next.js, React Native, TypeScript, and JavaScript, enabling me to build modern, scalable, and high-performance interfaces. On the backend side, I have intermediate experience with Node.js, .NET, and Python, as well as integrating cloud-based architectures using AWS.",
+      "I am a software developer with over 8 years of experience transforming complex ideas into elegant, functional, and user-centered digital solutions across web, mobile, desktop, and payment platforms. On the frontend I work with React, Next.js, React Native, TypeScript, and JavaScript to build modern, scalable, high-performance interfaces. On the backend I have deep expertise in Node.js and Python, hands-on experience with .NET/C#, and I design GraphQL and REST APIs on AWS cloud-native architectures: serverless, containerized, event-driven, and microservice systems.",
 
     about_paragraph2:
       "My work is grounded in best practices, design patterns, efficient APIs, and robust testing strategies that guarantee reliability and high-quality results. I combine strong technical autonomy with effective collaboration across multidisciplinary teams, always focused on delivering impactful and sustainable solutions.",
@@ -553,8 +582,11 @@ export const ui = {
       "I believe software should be as delightful to read as it is to use. My approach centers on clarity, performance, and long-term maintainability.",
 
     about_page_method_1_title: "Performance first",
-    about_page_method_1_description:
-      "Optimizing the critical rendering path and aiming for near 100/100 Lighthouse scores.",
+    // TODO(lighthouse): placeholder until the owner measures the deployed
+    // preview. Put the real Lighthouse numbers in this one sentence (and in
+    // the matching `es` key). No scores are claimed until then.
+    about_page_performance_claim:
+      "Optimizing the critical rendering path so pages load fast.",
 
     about_page_method_2_title: "Scalable design",
     about_page_method_2_description:

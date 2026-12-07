@@ -10,7 +10,8 @@ type Key = Parameters<typeof t>[0];
 const items = projects.map((p) => ({
   slug: p.slug,
   title: t(`${p.i18nKey}_title` as Key),
-  description: t(`${p.i18nKey}_description` as Key),
+  // one-line card summary; the full description lives on the detail page
+  summary: t(`${p.i18nKey}_summary` as Key),
   domain: t(`${p.i18nKey}_domain` as Key),
   tags: p.tags,
 }));
@@ -35,7 +36,7 @@ const items = projects.map((p) => ({
             <h3 class="card-title" transition:name={`project-title-${project.slug}`}>
               <a href={`/${lang}/projects/${project.slug}`} class="card-link">{project.title}</a>
             </h3>
-            <p class="card-text">{project.description}</p>
+            <p class="card-text">{project.summary}</p>
             <p class="visually-hidden">
               {t("project_cover_label")}: {project.tags.join(", ")}
             </p>
@@ -150,11 +151,35 @@ const items = projects.map((p) => ({
     color: var(--muted);
     font-size: var(--text-sm);
     line-height: 1.55;
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+    max-width: 48ch;
+  }
+
+  /* A lone last card (13 projects in 3 columns, or in 2) would leave an
+     empty row tail. When the count leaves exactly one card over, that
+     card takes the whole row and lays out cover-and-text side by side.
+     Generic, so it keeps working as projects are added or removed. */
+  @media (min-width: 680px) and (max-width: 1079px) {
+    .card:last-child:nth-child(2n + 1) {
+      grid-column: 1 / -1;
+      grid-row: span 1;
+      grid-template-rows: auto;
+      grid-template-columns: subgrid;
+      align-items: center;
+    }
+  }
+
+  @media (min-width: 1080px) {
+    .card:last-child:nth-child(3n + 1) {
+      grid-column: 1 / -1;
+      grid-row: span 1;
+      grid-template-rows: auto;
+      grid-template-columns: subgrid;
+      align-items: center;
+    }
+
+    .card:last-child:nth-child(3n + 1) .card-body {
+      grid-column: 2 / -1;
+    }
   }
 
   @media (hover: hover) and (pointer: fine) {

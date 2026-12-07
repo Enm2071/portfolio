@@ -1,4 +1,4 @@
-# **Portafolio Personal – Ernesto Nuñez Marrero**  
+# **Portafolio Personal – Ernesto Núñez Marrero**  
 ### 🚀 *Desarrollador Full Stack Senior | React • Next.js • Node.js • AWS*
 
 Este repositorio contiene mi portafolio profesional construido con **Astro**, **TailwindCSS**, animaciones personalizadas, soporte para secciones dinámicas y una arquitectura limpia orientada al rendimiento y la escalabilidad.
