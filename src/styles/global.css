@@ -571,6 +571,18 @@ html[data-lang-switching]::view-transition-new(root) {
   animation: none;
 }
 
+/* Named elements with no partner on the other page (e.g. the project covers
+   and titles when going from home to About) would fade on the browser's
+   default 250ms and linger after <main> has left. Give them the same
+   timing as <main>; matched pairs (portrait, cover -> detail) still morph. */
+::view-transition-old(*):only-child {
+  animation: vt-out 120ms ease-in both;
+}
+
+::view-transition-new(*):only-child {
+  animation: vt-in 280ms cubic-bezier(0.23, 1, 0.32, 1) 60ms both;
+}
+
 /* Old page leaves quickly; new page settles in with a short rise. */
 @keyframes vt-out {
   to {
