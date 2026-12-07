@@ -545,16 +545,29 @@ a:not([class]):focus-visible {
    snapshot (header, footer, background) swaps without a cross-fade. A
    theme switch (Preferences.astro) is the one root cross-fade, marked
    with html[data-theme-switching]. */
-html:not([data-theme-switching])::view-transition-old(root),
-html:not([data-theme-switching])::view-transition-new(root) {
+html:not([data-theme-switching]):not([data-lang-switching])::view-transition-old(root),
+html:not([data-theme-switching]):not([data-lang-switching])::view-transition-new(root) {
   animation: none;
 }
 
-html[data-theme-switching]::view-transition-old(root) {
+/* A theme or language switch is one clean cross-fade of the whole page.
+   Named elements (main, the portrait, project covers and titles) would
+   otherwise run their own animations: main replayed the page-change rise
+   on a theme switch, and a Spanish title morphed into its longer or
+   shorter English twin, stretching the text. Unnaming them for the
+   duration keeps everything in the single root snapshot. */
+html[data-theme-switching] *,
+html[data-lang-switching] * {
+  view-transition-name: none !important;
+}
+
+html[data-theme-switching]::view-transition-old(root),
+html[data-lang-switching]::view-transition-old(root) {
   animation: vt-out 200ms ease-in both;
 }
 
-html[data-theme-switching]::view-transition-new(root) {
+html[data-theme-switching]::view-transition-new(root),
+html[data-lang-switching]::view-transition-new(root) {
   animation: none;
 }
 

@@ -281,7 +281,26 @@ const full = variant === "full";
       .finished.finally(() => root.removeAttribute("data-theme-switching"));
   }
 
+  // Language links swap the whole page with ClientRouter. Mark the switch
+  // so global.css turns it into one root cross-fade. The swap replaces the
+  // <html> attributes with the new page's, so the mark is re-applied after
+  // the swap (before the new snapshot) and cleared once the fade is done.
+  let langSwitching = false;
+  document.addEventListener("click", (event) => {
+    const link = (event.target as Element | null)?.closest?.(".seg-lang a[hreflang]");
+    if (!link || link.getAttribute("aria-current") === "true") return;
+    langSwitching = true;
+    document.documentElement.setAttribute("data-lang-switching", "");
+  });
+  document.addEventListener("astro:after-swap", () => {
+    if (langSwitching) document.documentElement.setAttribute("data-lang-switching", "");
+  });
+
   document.addEventListener("astro:page-load", () => {
+    if (langSwitching) {
+      langSwitching = false;
+      window.setTimeout(() => document.documentElement.removeAttribute("data-lang-switching"), 260);
+    }
     sync();
     document.querySelectorAll<HTMLButtonElement>("[data-theme-value]").forEach((btn) => {
       btn.addEventListener("click", () => choose(btn.dataset.themeValue as Pref));
