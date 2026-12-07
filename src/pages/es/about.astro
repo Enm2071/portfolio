@@ -1,4 +1,5 @@
 ---
+import { pageTransition } from "../../lib/page-transition";
 import Layout from "../../layouts/Layout.astro";
 import Navbar from "../../components/Navbar.astro";
 import Footer from "../../components/Footer.astro";
@@ -19,7 +20,7 @@ const breadcrumbs = [
 
 <Layout title={t("about_page_title")} description={t("about_page_description")} breadcrumbs={breadcrumbs}>
 	<Navbar />
-	<main id="main">
+	<main id="main" transition:name="page" transition:animate={pageTransition}>
 		<AboutPage />
 	</main>
 	<Footer />

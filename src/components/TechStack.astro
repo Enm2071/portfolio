@@ -112,7 +112,7 @@ const layers: { category: SkillCategory; items: string[] }[] = [
 
 <style>
   .stack {
-    background: var(--surface);
+    background: var(--bg-raised);
     border-block: 1px solid var(--line);
   }
 
@@ -136,7 +136,7 @@ const layers: { category: SkillCategory; items: string[] }[] = [
   }
 
   .layers {
-    border-top: 1.5px solid var(--ink);
+    border-top: 1.5px solid var(--rule);
   }
 
   .layer {
@@ -156,7 +156,7 @@ const layers: { category: SkillCategory; items: string[] }[] = [
 
   .layer-name {
     font-size: var(--text-md);
-    font-weight: 700;
+    font-weight: var(--w-heading);
     line-height: 1.5;
   }
 
@@ -166,7 +166,7 @@ const layers: { category: SkillCategory; items: string[] }[] = [
     gap: var(--s-2) var(--s-5);
     list-style: none;
     padding: 0;
-    color: var(--muted);
+    color: var(--text-muted);
     font-size: var(--text-md);
   }
 
@@ -175,10 +175,10 @@ const layers: { category: SkillCategory; items: string[] }[] = [
   }
 
   .layer-items strong {
-    color: var(--ink);
-    font-weight: 700;
+    color: var(--text);
+    font-weight: var(--w-heading);
     text-decoration: underline;
-    text-decoration-color: var(--mint);
+    text-decoration-color: var(--accent-2);
     text-decoration-thickness: 3px;
     text-underline-offset: 0.3em;
   }

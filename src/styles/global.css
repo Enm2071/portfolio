@@ -1,7 +1,7 @@
 /* =====================================================================
    Ernesto Núñez — brand foundation
    Decisions and rationale live in docs/BRAND.md. Components use these
-   tokens only; no raw hex values outside this file.
+   semantic tokens only; raw hex values live in this file alone.
    ===================================================================== */
 
 @font-face {
@@ -27,37 +27,170 @@
   line-gap-override: 0%;
 }
 
+/* ---------------------------------------------------------------------
+   Color: light (default). Contrast ratios are listed in docs/BRAND.md.
+   --------------------------------------------------------------------- */
 :root {
-  /* ---------- Color ---------- */
-  --ink: #0e2235;          /* navy: text on light, and the brand's solid fields */
-  --ink-2: #163049;        /* raised surface on navy (cover layers, panels) */
-  --ink-3: #21405e;        /* hover on navy surfaces */
-  --paper: #f4f6f4;        /* page ground: cool neutral, faintly toward teal */
-  --surface: #ffffff;      /* reading panels, form */
-  --muted: #46576a;        /* secondary text on light (6.8:1 on paper) */
-  --line: #cfd8dc;         /* hairlines on light */
-  --line-strong: #7d8d9a;  /* input borders: 3.4:1 on white (non-text contrast) */
-  --teal: #0a7466;         /* accent on light: links, focus, hover (5.2:1) */
-  --teal-ink: #075a4f;     /* pressed/hover teal */
-  --mint: #5fd0bc;         /* accent on navy (8.6:1) */
-  --mist: #a9b9c8;         /* secondary text on navy (8:1) */
-  --on-ink-line: rgb(255 255 255 / 0.16);
+  color-scheme: light;
+
+  --bg: #f4f6f4;              /* page ground */
+  --bg-raised: #ffffff;       /* bands, panels, form */
+  --text: #0e2235;            /* navy ink */
+  --text-muted: #46576a;
+  --line: #cfd8dc;            /* hairlines */
+  --line-strong: #7d8d9a;     /* input borders, 3:1+ non-text */
+  --rule: #0e2235;            /* the heavy ledger rule */
+  --accent: #0a7466;          /* teal: links, hover, focus, company names */
+  --accent-2: #5fd0bc;        /* mint: decorative highlight (underlines) */
+  --accent-on-light: #0a7466; /* accent that sits on a white/light chip */
+
+  /* The navy "field": project covers, contact, footer, CTAs. */
+  --field: #0e2235;
+  --field-raised: #163049;
+  --field-edge: transparent;
+  --on-field: #ffffff;
+  --on-field-muted: #a9b9c8;
+  --on-field-accent: #5fd0bc;
+  --on-field-line: rgb(255 255 255 / 0.16);
+  --on-mint: #0e2235;         /* text on a mint chip, both themes */
+
+  --btn-bg: #0e2235;
+  --btn-fg: #ffffff;
+  --btn-bg-hover: #0a7466;
+
+  --input-bg: #ffffff;
+  --placeholder: #62717f;
+  --focus: #0a7466;
+  --focus-halo: rgb(10 116 102 / 0.2);
   --danger: #b42318;
   --success: #0a7466;
 
-  /* ---------- Type ---------- */
+  --logo-tile: #0e2235;
+  --logo-letters: #ffffff;
+  --logo-tilde: #5fd0bc;
+
+  --control-track: rgb(14 34 53 / 0.06);
+  --control-thumb: #ffffff;
+  --shadow-thumb: 0 1px 2px rgb(14 34 53 / 0.18), 0 0 0 1px rgb(14 34 53 / 0.06);
+  --shadow-drop: 0 16px 24px -16px rgb(14 34 53 / 0.25);
+  --shadow-panel: 0 24px 48px -24px rgb(0 0 0 / 0.45);
+  --canvas-dot: rgb(14 34 53 / 0.11);
+}
+
+/* Dark: navy surfaces, mint accent. Applied when the visitor chose dark,
+   or when they chose nothing and the OS is dark (also works without JS). */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #0b1826;
+  --bg-raised: #102235;
+  --text: #e6edf2;
+  --text-muted: #a2b2c1;
+  --line: #23394e;
+  --line-strong: #6a8196;
+  --rule: #8fa3b5;
+  --accent: #5fd0bc;
+  --accent-2: #2f9e8c;
+  --accent-on-light: #0a7466;
+
+  --field: #14304a;
+  --field-raised: #1d3b59;
+  --field-edge: rgb(255 255 255 / 0.08);
+  --on-field: #ffffff;
+  --on-field-muted: #a9b9c8;
+  --on-field-accent: #5fd0bc;
+  --on-field-line: rgb(255 255 255 / 0.14);
+
+  --btn-bg: #5fd0bc;
+  --btn-fg: #0b1826;
+  --btn-bg-hover: #9be6d8;
+
+  --input-bg: #0b1826;
+  --placeholder: #8496a8;
+  --focus: #5fd0bc;
+  --focus-halo: rgb(95 208 188 / 0.25);
+  --danger: #ff8f80;
+  --success: #5fd0bc;
+
+  --logo-tile: #e6edf2;
+  --logo-letters: #0e2235;
+  --logo-tilde: #0a7466;
+
+  --control-track: rgb(255 255 255 / 0.07);
+  --control-thumb: #1d3b59;
+  --shadow-thumb: 0 1px 2px rgb(0 0 0 / 0.4), 0 0 0 1px rgb(255 255 255 / 0.08);
+  --shadow-drop: 0 16px 24px -16px rgb(0 0 0 / 0.6);
+  --shadow-panel: 0 24px 48px -24px rgb(0 0 0 / 0.7);
+  --canvas-dot: rgb(255 255 255 / 0.07);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --bg: #0b1826;
+    --bg-raised: #102235;
+    --text: #e6edf2;
+    --text-muted: #a2b2c1;
+    --line: #23394e;
+    --line-strong: #6a8196;
+    --rule: #8fa3b5;
+    --accent: #5fd0bc;
+    --accent-2: #2f9e8c;
+    --field: #14304a;
+    --field-raised: #1d3b59;
+    --field-edge: rgb(255 255 255 / 0.08);
+    --on-field-line: rgb(255 255 255 / 0.14);
+    --btn-bg: #5fd0bc;
+    --btn-fg: #0b1826;
+    --btn-bg-hover: #9be6d8;
+    --input-bg: #0b1826;
+    --placeholder: #8496a8;
+    --focus: #5fd0bc;
+    --focus-halo: rgb(95 208 188 / 0.25);
+    --danger: #ff8f80;
+    --success: #5fd0bc;
+    --logo-tile: #e6edf2;
+    --logo-letters: #0e2235;
+    --logo-tilde: #0a7466;
+    --control-track: rgb(255 255 255 / 0.07);
+    --control-thumb: #1d3b59;
+    --shadow-thumb: 0 1px 2px rgb(0 0 0 / 0.4), 0 0 0 1px rgb(255 255 255 / 0.08);
+    --shadow-drop: 0 16px 24px -16px rgb(0 0 0 / 0.6);
+    --shadow-panel: 0 24px 48px -24px rgb(0 0 0 / 0.7);
+    --canvas-dot: rgb(255 255 255 / 0.07);
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Type, space, shape, motion
+   --------------------------------------------------------------------- */
+:root {
   --font: "Archivo", "Archivo Fallback", system-ui, sans-serif;
-  --wide: 112%;            /* display width: the brand's signature stretch */
+
+  /* Two widths only: display (name, page titles, statements, cover
+     fields) and heading (h2/h3). Body text is normal width. */
+  --stretch-display: 118%;
+  --stretch-heading: 110%;
+
+  /* Four weights only. */
+  --w-body: 400;
+  --w-ui: 600;
+  --w-heading: 700;
+  --w-display: 800;
+
   --text-xs: 0.8125rem;    /* 13 */
   --text-sm: 0.9375rem;    /* 15 */
   --text-md: 1.0625rem;    /* 17: body */
   --text-lg: 1.25rem;      /* 20 */
-  --text-xl: clamp(1.375rem, 1.1rem + 1vw, 1.75rem);
-  --text-2xl: clamp(1.875rem, 1.4rem + 2.2vw, 2.875rem);
-  --text-3xl: clamp(2.25rem, 1.5rem + 3.4vw, 3.75rem);
-  --text-display: clamp(2.75rem, 1.2rem + 7vw, 6rem);
+  --text-xl: clamp(1.375rem, 1.1rem + 1vw, 1.75rem);       /* 22–28 */
+  --text-2xl: clamp(1.875rem, 1.4rem + 2.2vw, 2.875rem);   /* 30–46 */
+  --text-3xl: clamp(2.25rem, 1.5rem + 3.4vw, 3.75rem);     /* 36–60 */
+  --text-display: clamp(2.75rem, 1.2rem + 7vw, 6rem);      /* 44–96 */
 
-  /* ---------- Space (4px base) ---------- */
+  --lh-body: 1.6;
+  --lh-small: 1.55;
+
+  /* Space (4px base) */
   --s-1: 0.25rem;  /* 4 */
   --s-2: 0.5rem;   /* 8 */
   --s-3: 0.75rem;  /* 12 */
@@ -68,16 +201,24 @@
   --s-8: 4rem;     /* 64 */
   --s-9: 6rem;     /* 96 */
   --s-10: 8rem;    /* 128 */
-  --section: clamp(var(--s-8), 9vw, var(--s-10));
+  --section: clamp(var(--s-8), 7vw, var(--s-9)); /* 64–96 */
+  --head-gap: var(--s-4);                        /* heading → intro */
+  --block-gap: var(--s-7);                       /* section head → content */
   --gutter: clamp(var(--s-4), 4vw, var(--s-7));
   --max: 76rem;
 
-  /* ---------- Shape & motion ---------- */
   --radius-sm: 6px;
   --radius: 12px;
+  --radius-pill: 999px;
+
+  /* Motion: one curve family, four durations. Exits run faster. */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
-  --shadow: 0 1px 2px rgb(14 34 53 / 0.06), 0 8px 24px -8px rgb(14 34 53 / 0.18);
+  --dur-press: 140ms;   /* :active scale */
+  --dur-fast: 160ms;    /* color / border hovers */
+  --dur-base: 220ms;    /* underlines, thumbs, menus */
+  --dur-slow: 320ms;    /* cover "exploded view" */
+  --dur-enter: 700ms;   /* the hero's authored entrance */
 }
 
 /* ---------- Base ---------- */
@@ -91,8 +232,7 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-padding-top: 5rem;
-  color-scheme: light;
-  scrollbar-color: var(--line-strong) var(--paper);
+  scrollbar-color: var(--line-strong) var(--bg);
   touch-action: manipulation;
   -webkit-tap-highlight-color: rgb(10 116 102 / 0.15);
 }
@@ -107,13 +247,14 @@ body {
   margin: 0;
   font-family: var(--font);
   font-size: var(--text-md);
-  line-height: 1.6;
-  color: var(--ink);
-  background: var(--paper);
+  font-weight: var(--w-body);
+  line-height: var(--lh-body);
+  color: var(--text);
+  background: var(--bg);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
-  caret-color: var(--teal);
+  caret-color: var(--accent);
 }
 
 h1,
@@ -132,9 +273,9 @@ figure {
 h1,
 h2,
 h3 {
-  font-stretch: var(--wide);
-  font-weight: 700;
-  line-height: 1.08;
+  font-stretch: var(--stretch-heading);
+  font-weight: var(--w-heading);
+  line-height: 1.1;
   letter-spacing: -0.02em;
   text-wrap: balance;
   overflow-wrap: normal;
@@ -165,18 +306,23 @@ textarea {
 }
 
 ::selection {
-  background: var(--mint);
-  color: var(--ink);
+  background: var(--accent-2);
+  color: var(--on-mint);
 }
 
 :focus-visible {
-  outline: 2px solid var(--teal);
+  outline: 2px solid var(--focus);
   outline-offset: 3px;
+}
+
+/* plain inline links get a slightly rounded ring; controls keep their own
+   radius (the outline follows it) */
+a:not([class]):focus-visible {
   border-radius: 2px;
 }
 
-.on-ink :focus-visible {
-  outline-color: var(--mint);
+.on-field :focus-visible {
+  outline-color: var(--on-field-accent);
 }
 
 .visually-hidden {
@@ -197,11 +343,11 @@ textarea {
   top: -4rem;
   z-index: 200;
   padding: var(--s-2) var(--s-4);
-  background: var(--ink);
-  color: #fff;
+  background: var(--btn-bg);
+  color: var(--btn-fg);
   border-radius: var(--radius-sm);
   text-decoration: none;
-  font-weight: 600;
+  font-weight: var(--w-ui);
 }
 
 .skip-link:focus {
@@ -222,29 +368,38 @@ textarea {
 
 .section-head {
   display: grid;
-  gap: var(--s-4);
+  gap: var(--head-gap);
   max-width: 44rem;
-  margin-bottom: var(--s-7);
+  margin-bottom: var(--block-gap);
 }
 
 .section-title {
   font-size: var(--text-2xl);
 }
 
+/* "Statement" headings: contact, closing CTAs, detail page titles */
+.statement {
+  font-size: var(--text-3xl);
+  font-weight: var(--w-display);
+  font-stretch: var(--stretch-display);
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+}
+
 .section-intro {
-  color: var(--muted);
+  color: var(--text-muted);
   font-size: var(--text-lg);
-  line-height: 1.55;
+  line-height: var(--lh-small);
   max-width: 40rem;
 }
 
-.on-ink {
-  background: var(--ink);
-  color: #fff;
+.on-field {
+  background: var(--field);
+  color: var(--on-field);
 }
 
-.on-ink .section-intro {
-  color: var(--mist);
+.on-field .section-intro {
+  color: var(--on-field-muted);
 }
 
 /* ---------- Buttons ---------- */
@@ -258,16 +413,15 @@ textarea {
   border-radius: var(--radius-sm);
   border: 1.5px solid transparent;
   font-size: var(--text-sm);
-  font-weight: 650;
-  letter-spacing: 0.005em;
+  font-weight: var(--w-ui);
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
   transition:
-    background-color 160ms ease,
-    border-color 160ms ease,
-    color 160ms ease,
-    transform 160ms var(--ease-out);
+    background-color var(--dur-fast) ease,
+    border-color var(--dur-fast) ease,
+    color var(--dur-fast) ease,
+    transform var(--dur-press) var(--ease-out);
 }
 
 .btn:active {
@@ -281,90 +435,150 @@ textarea {
 }
 
 .btn-primary {
-  background: var(--ink);
-  color: #fff;
+  background: var(--btn-bg);
+  color: var(--btn-fg);
 }
 
 .btn-secondary {
   background: transparent;
-  color: var(--ink);
-  border-color: var(--ink);
+  color: var(--text);
+  border-color: var(--text);
 }
 
-.on-ink .btn-primary {
-  background: var(--mint);
-  color: var(--ink);
+.on-field .btn-primary {
+  background: var(--on-field-accent);
+  color: var(--on-mint);
 }
 
-.on-ink .btn-secondary {
-  color: #fff;
+.on-field .btn-secondary {
+  color: var(--on-field);
   border-color: rgb(255 255 255 / 0.5);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .btn-primary:hover {
-    background: var(--teal);
+    background: var(--btn-bg-hover);
   }
 
   .btn-secondary:hover {
-    background: var(--ink);
-    color: #fff;
+    background: var(--text);
+    color: var(--bg);
   }
 
-  .on-ink .btn-primary:hover {
-    background: #fff;
+  .on-field .btn-primary:hover {
+    background: #ffffff;
   }
 
-  .on-ink .btn-secondary:hover {
-    background: #fff;
-    color: var(--ink);
-    border-color: #fff;
+  .on-field .btn-secondary:hover {
+    background: #ffffff;
+    color: var(--field);
+    border-color: #ffffff;
   }
 }
 
+/* ---------- Links ---------- */
 /* Inline text link with an icon (LinkedIn, about, back links) */
 .text-link {
   display: inline-flex;
   align-items: center;
   gap: var(--s-2);
   min-height: 2.75rem;
-  color: var(--ink);
-  font-weight: 600;
+  color: var(--text);
+  font-weight: var(--w-ui);
   font-size: var(--text-sm);
   text-decoration: underline;
   text-decoration-color: var(--line-strong);
-  transition: color 160ms ease, text-decoration-color 160ms ease;
+  transition:
+    color var(--dur-fast) ease,
+    text-decoration-color var(--dur-fast) ease;
 }
 
 .text-link svg {
   width: 1rem;
   height: 1rem;
   flex: none;
+  transition: transform var(--dur-base) var(--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .text-link:hover {
-    color: var(--teal);
+    color: var(--accent);
     text-decoration-color: currentColor;
+  }
+
+  /* arrows nudge toward where they point */
+  .text-link:hover .icon-arrow-right {
+    transform: translateX(3px);
+  }
+
+  .text-link:hover .icon-arrow-left {
+    transform: translateX(-3px);
   }
 }
 
-.on-ink .text-link {
-  color: #fff;
+.on-field .text-link {
+  color: var(--on-field);
   text-decoration-color: rgb(255 255 255 / 0.4);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .on-ink .text-link:hover {
-    color: var(--mint);
+  .on-field .text-link:hover {
+    color: var(--on-field-accent);
   }
 }
 
+/* Underline that draws in from the left: nav links, card titles, pager.
+   The shared hover vocabulary for "this goes somewhere". */
+.draw-underline {
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1.5px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition:
+    background-size var(--dur-base) var(--ease-out),
+    color var(--dur-fast) ease;
+}
+
+/* ---------- Page transitions (ClientRouter) ---------- */
+/* Only <main> animates (see src/lib/page-transition.ts); the root
+   snapshot (header, footer, background) swaps without a cross-fade. A
+   theme switch (Preferences.astro) is the one root cross-fade, marked
+   with html[data-theme-switching]. */
+html:not([data-theme-switching])::view-transition-old(root),
+html:not([data-theme-switching])::view-transition-new(root) {
+  animation: none;
+}
+
+html[data-theme-switching]::view-transition-old(root) {
+  animation: vt-out 200ms ease-in both;
+}
+
+html[data-theme-switching]::view-transition-new(root) {
+  animation: none;
+}
+
+/* Old page leaves quickly; new page settles in with a short rise. */
+@keyframes vt-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes vt-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 1ms !important;
   }

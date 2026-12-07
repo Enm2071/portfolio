@@ -40,36 +40,38 @@ const { tone = "light", wordmark = true, class: className } = Astro.props;
     flex: none;
   }
 
+  /* Colors come from theme tokens (global.css): the header mark follows
+     light/dark, the "ink" tone is for marks sitting on a navy field. */
   .logo-tile {
-    fill: var(--ink);
+    fill: var(--logo-tile);
   }
 
   .logo-letters {
-    fill: #fff;
+    fill: var(--logo-letters);
   }
 
   .logo-tilde {
     fill: none;
-    stroke: var(--mint);
+    stroke: var(--logo-tilde);
     stroke-width: 1.9;
     stroke-linecap: round;
   }
 
   .logo--ink .logo-tile {
-    fill: #fff;
+    fill: var(--on-field);
   }
 
   .logo--ink .logo-letters {
-    fill: var(--ink);
+    fill: var(--field);
   }
 
   .logo--ink .logo-tilde {
-    stroke: var(--teal);
+    stroke: var(--accent-on-light);
   }
 
   .logo-word {
-    font-stretch: var(--wide);
-    font-weight: 700;
+    font-stretch: var(--stretch-heading);
+    font-weight: var(--w-heading);
     font-size: 1.0625rem;
     letter-spacing: -0.01em;
     white-space: nowrap;

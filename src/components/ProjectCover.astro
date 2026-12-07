@@ -46,13 +46,15 @@ const layers = layersFor(tags);
     gap: var(--s-4);
     min-height: clamp(13rem, 10rem + 6vw, 15rem);
     padding: var(--s-4) var(--s-5) var(--s-5) var(--s-4);
-    background-color: var(--ink);
+    background-color: var(--field);
     /* diagram canvas: a quiet dot grid, the paper diagrams are drawn on */
     background-image: radial-gradient(var(--dot) 1px, transparent 1.2px);
     background-size: 14px 14px;
     background-position: 7px 7px;
-    color: #fff;
+    color: var(--on-field);
     border-radius: var(--radius);
+    outline: 1px solid var(--field-edge);
+    outline-offset: -1px;
     /* a minimum height, not a fixed ratio: a project with many layers
        grows its cover instead of clipping it */
   }
@@ -61,11 +63,11 @@ const layers = layersFor(tags);
   .cover-domain {
     max-width: 14ch;
     font-size: clamp(1.25rem, 1rem + 0.9vw, 1.625rem);
-    font-weight: 750;
-    font-stretch: 114%;
+    font-weight: var(--w-display);
+    font-stretch: var(--stretch-display);
     letter-spacing: -0.025em;
     line-height: 1.02;
-    color: #fff;
+    color: var(--on-field);
     text-wrap: balance;
   }
 
@@ -86,7 +88,7 @@ const layers = layersFor(tags);
     top: 0.75rem;
     bottom: 0.75rem;
     width: 1.5px;
-    background: var(--mint);
+    background: var(--on-field-accent);
     opacity: 0.7;
   }
 
@@ -96,7 +98,7 @@ const layers = layersFor(tags);
     grid-template-columns: 5.25rem minmax(0, 1fr);
     align-items: center;
     gap: var(--s-2);
-    transition: transform 320ms var(--ease-out);
+    transition: transform var(--dur-slow) var(--ease-out);
     transition-delay: calc(var(--i) * 30ms);
   }
 
@@ -109,14 +111,14 @@ const layers = layersFor(tags);
     height: 8px;
     margin-top: -4px;
     border-radius: 50%;
-    background: var(--ink);
-    border: 1.5px solid var(--mint);
+    background: var(--field);
+    border: 1.5px solid var(--on-field-accent);
   }
 
   .cover-label {
     font-size: 0.8125rem;
-    font-weight: 600;
-    color: var(--mist);
+    font-weight: var(--w-ui);
+    color: var(--on-field-muted);
     line-height: 1.2;
   }
 
@@ -129,18 +131,18 @@ const layers = layersFor(tags);
   .cover-node {
     padding: 0.3rem 0.55rem;
     font-size: 0.8125rem;
-    font-weight: 600;
+    font-weight: var(--w-ui);
     line-height: 1.25;
     white-space: nowrap;
-    background: var(--ink-2);
+    background: var(--field-raised);
     border: 1px solid rgb(255 255 255 / 0.2);
     border-radius: 4px;
   }
 
   .cover-layer:first-child .cover-node {
-    background: var(--mint);
-    border-color: var(--mint);
-    color: var(--ink);
+    background: var(--on-field-accent);
+    border-color: var(--on-field-accent);
+    color: var(--on-mint);
   }
 
   /* ---------- Large (detail page) ---------- */

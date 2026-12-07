@@ -39,8 +39,12 @@ export const ui = {
     nav_contact: "Contacto",
     nav_menu: "Menú",
     nav_home_label: "Ernesto Núñez, inicio",
-    nav_lang_switch: "EN",
-    nav_lang_switch_label: "Read this page in English",
+    nav_main_label: "Principal",
+    pref_language: "Idioma",
+    pref_theme: "Tema",
+    theme_light: "Claro",
+    theme_system: "Sistema",
+    theme_dark: "Oscuro",
     skip_to_content: "Saltar al contenido",
     new_tab: "(se abre en una pestaña nueva)",
 
@@ -59,6 +63,9 @@ export const ui = {
     about_readMore: "Más sobre mí",
     hero_linkedin: "LinkedIn",
     hero_facts_label: "Datos rápidos",
+    hero_stack_label: "Stack principal",
+    fact_status_label: "Disponibilidad",
+    fact_status_value: "Freelance y tiempo completo",
     fact_experience_label: "Experiencia",
     fact_experience_value: "Más de 8 años, desde 2018",
     fact_current_label: "Actualmente",
@@ -262,7 +269,7 @@ export const ui = {
 
     about_page_philosophy_title: "Cómo trabajo",
     about_page_philosophy_description:
-      "Creo que el software debe ser tan agradable de leer como de usar. Mi enfoque prioriza claridad, performance y mantenibilidad a largo plazo.",
+      "Creo que el software debe ser tan agradable de leer como de usar. Mi enfoque prioriza claridad, rendimiento y mantenibilidad a largo plazo.",
 
     about_page_method_1_title: "Rendimiento primero",
     // Measured with Lighthouse 12 on production (ernestonunez.dev/es/), median
@@ -355,8 +362,12 @@ export const ui = {
     nav_contact: "Contact",
     nav_menu: "Menu",
     nav_home_label: "Ernesto Núñez, home",
-    nav_lang_switch: "ES",
-    nav_lang_switch_label: "Leer esta página en español",
+    nav_main_label: "Main",
+    pref_language: "Language",
+    pref_theme: "Theme",
+    theme_light: "Light",
+    theme_system: "System",
+    theme_dark: "Dark",
     skip_to_content: "Skip to content",
     new_tab: "(opens in a new tab)",
 
@@ -375,6 +386,9 @@ export const ui = {
     about_readMore: "More about me",
     hero_linkedin: "LinkedIn",
     hero_facts_label: "Quick facts",
+    hero_stack_label: "Core stack",
+    fact_status_label: "Availability",
+    fact_status_value: "Freelance and full-time roles",
     fact_experience_label: "Experience",
     fact_experience_value: "8+ years, since 2018",
     fact_current_label: "Currently",

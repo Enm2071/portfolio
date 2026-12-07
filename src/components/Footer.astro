@@ -8,7 +8,7 @@ const alt = alternateLangPath(Astro.url);
 const year = new Date().getFullYear();
 ---
 
-<footer class="site-footer on-ink">
+<footer class="site-footer on-field">
   <div class="wrap footer-inner">
     <div class="footer-brand">
       <Logo tone="ink" />
@@ -41,7 +41,7 @@ const year = new Date().getFullYear();
 <style>
   .site-footer {
     padding-block: var(--s-7) var(--s-6);
-    border-top: 1px solid var(--on-ink-line);
+    border-top: 1px solid var(--on-field-line);
   }
 
   .footer-inner {
@@ -59,7 +59,7 @@ const year = new Date().getFullYear();
   }
 
   .footer-role {
-    color: var(--mist);
+    color: var(--on-field-muted);
     font-size: var(--text-sm);
     max-width: 24rem;
   }
@@ -74,8 +74,8 @@ const year = new Date().getFullYear();
 
   .footer-legal {
     padding-top: var(--s-5);
-    border-top: 1px solid var(--on-ink-line);
-    color: var(--mist);
+    border-top: 1px solid var(--on-field-line);
+    color: var(--on-field-muted);
     font-size: var(--text-xs);
   }
 </style>

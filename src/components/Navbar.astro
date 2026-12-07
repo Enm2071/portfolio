@@ -1,11 +1,11 @@
 ---
 import Logo from "./Logo.astro";
 import Icon from "./Icon.astro";
-import { alternateLangPath, getLangFromUrl, useTranslations } from "../i18n/utils";
+import Preferences from "./Preferences.astro";
+import { getLangFromUrl, useTranslations } from "../i18n/utils";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
-const alt = alternateLangPath(Astro.url);
 
 const homeHref = `/${lang}/`;
 const aboutHref = `/${lang}/about`;
@@ -25,53 +25,48 @@ const contactHref = `/${lang}/#contact`;
       <Logo />
     </a>
 
-    <nav class="nav-desktop" aria-label="Principal / Main">
-      <ul class="nav-list">
-        {links.map((link) => (
-          <li>
-            <a href={link.href} class="nav-link" aria-current={link.current ? "page" : undefined}>
-              {link.label}
-            </a>
-          </li>
-        ))}
-      </ul>
-      <a
-        href={alt.href}
-        class="lang-switch"
-        hreflang={alt.lang}
-        lang={alt.lang}
-        aria-label={t("nav_lang_switch_label")}
-      >
-        {t("nav_lang_switch")}
-      </a>
+    <div class="header-desktop">
+      <nav aria-label={t("nav_main_label")}>
+        <ul class="nav-list">
+          {links.map((link) => (
+            <li>
+              <a href={link.href} class="nav-link draw-underline" aria-current={link.current ? "page" : undefined}>
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <span class="divider" aria-hidden="true"></span>
+      <Preferences />
       <a href={contactHref} class="btn btn-primary btn-nav">{t("nav_contact")}</a>
-    </nav>
+    </div>
 
     <!-- <details> keeps the mobile menu usable with JavaScript disabled;
          the script below only adds close-on-click and Escape. -->
     <details class="nav-mobile">
       <summary class="menu-button">
-        <span class="icon-open"><Icon name="menu" /></span>
-        <span class="icon-close"><Icon name="close" /></span>
+        <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
         <span class="menu-label">{t("nav_menu")}</span>
       </summary>
-      <nav class="mobile-panel" aria-label="Móvil / Mobile">
-        <ul>
-          {links.map((link) => (
-            <li>
-              <a href={link.href} class="mobile-link" aria-current={link.current ? "page" : undefined}>
-                {link.label}
-              </a>
-            </li>
-          ))}
-          <li>
-            <a href={alt.href} class="mobile-link" hreflang={alt.lang} lang={alt.lang}>
-              {alt.lang === "en" ? "English" : "Español"}
-            </a>
-          </li>
-        </ul>
+      <div class="mobile-panel">
+        <nav aria-label={t("nav_main_label")}>
+          <ul>
+            {links.map((link) => (
+              <li>
+                <a href={link.href} class="mobile-link" aria-current={link.current ? "page" : undefined}>
+                  {link.label}
+                  <Icon name="arrow-right" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div class="mobile-prefs">
+          <Preferences variant="full" />
+        </div>
         <a href={contactHref} class="btn btn-primary mobile-cta">{t("nav_contact")}</a>
-      </nav>
+      </div>
     </details>
   </div>
 </header>
@@ -81,7 +76,7 @@ const contactHref = `/${lang}/#contact`;
     position: sticky;
     top: 0;
     z-index: 100;
-    background: var(--paper);
+    background: var(--bg);
     border-bottom: 1px solid var(--line);
   }
 
@@ -98,74 +93,62 @@ const contactHref = `/${lang}/#contact`;
     align-items: center;
     min-height: 2.75rem;
     text-decoration: none;
-    color: var(--ink);
+    color: var(--text);
     border-radius: var(--radius-sm);
   }
 
   /* ---------- Desktop ---------- */
-  .nav-desktop {
+  .header-desktop {
     display: none;
+    align-items: center;
+    gap: var(--s-3);
   }
 
   .nav-list {
     display: flex;
     align-items: center;
-    gap: var(--s-1);
+    gap: var(--s-5);
     list-style: none;
     padding: 0;
   }
 
-  .nav-link,
-  .lang-switch {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.75rem;
-    padding: 0 var(--s-3);
-    color: var(--muted);
+  .nav-link {
+    display: inline-block;
+    padding-block: var(--s-1);
+    color: var(--text-muted);
     font-size: var(--text-sm);
-    font-weight: 550;
-    text-decoration: none;
-    border-radius: var(--radius-sm);
-    transition: color 160ms ease;
+    font-weight: var(--w-ui);
+    border-radius: 2px;
   }
 
   .nav-link[aria-current="page"] {
-    color: var(--ink);
-    text-decoration: underline;
-    text-decoration-color: var(--teal);
-    text-decoration-thickness: 2px;
-    text-underline-offset: 0.45em;
+    color: var(--text);
+    background-size: 100% 1.5px;
   }
 
-  .lang-switch {
+  .divider {
+    width: 1px;
+    height: 1.5rem;
     margin-inline: var(--s-2);
-    padding: 0 var(--s-3);
-    border: 1px solid var(--line);
-    min-height: 2.25rem;
-    font-weight: 650;
-    letter-spacing: 0.04em;
-    color: var(--ink);
+    background: var(--line);
   }
 
   .btn-nav {
     min-height: 2.5rem;
     padding: 0 var(--s-4);
+    margin-left: var(--s-2);
   }
 
   @media (hover: hover) and (pointer: fine) {
     .nav-link:hover {
-      color: var(--ink);
-    }
-
-    .lang-switch:hover {
-      border-color: var(--ink);
+      color: var(--text);
+      background-size: 100% 1.5px;
     }
   }
 
-  @media (min-width: 820px) {
-    .nav-desktop {
+  @media (min-width: 960px) {
+    .header-desktop {
       display: flex;
-      align-items: center;
     }
 
     .nav-mobile {
@@ -179,36 +162,72 @@ const contactHref = `/${lang}/#contact`;
     align-items: center;
     gap: var(--s-2);
     min-height: 2.75rem;
-    padding: 0 var(--s-3);
+    padding: 0 var(--s-4) 0 var(--s-3);
     border: 1px solid var(--line);
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius-pill);
     font-size: var(--text-sm);
-    font-weight: 600;
+    font-weight: var(--w-ui);
     cursor: pointer;
     list-style: none;
     user-select: none;
+    transition:
+      border-color var(--dur-fast) ease,
+      transform var(--dur-press) var(--ease-out);
+  }
+
+  .menu-button:active {
+    transform: scale(0.97);
   }
 
   .menu-button::-webkit-details-marker {
     display: none;
   }
 
-  .menu-button svg {
-    width: 1.25rem;
-    height: 1.25rem;
+  /* three bars that fold into an X: the icon explains the state change */
+  .menu-icon {
+    position: relative;
+    width: 1.125rem;
+    height: 0.75rem;
   }
 
-  .icon-close,
-  .nav-mobile[open] .icon-open {
-    display: none;
+  .menu-icon span {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 1.75px;
+    border-radius: 2px;
+    background: currentColor;
+    transition:
+      transform var(--dur-base) var(--ease-out),
+      opacity var(--dur-fast) ease;
   }
 
-  .nav-mobile[open] .icon-close {
-    display: inline-flex;
+  .menu-icon span:nth-child(1) {
+    top: 0;
   }
 
-  .icon-open {
-    display: inline-flex;
+  .menu-icon span:nth-child(2) {
+    top: calc(50% - 0.875px);
+  }
+
+  .menu-icon span:nth-child(3) {
+    bottom: 0;
+  }
+
+  .nav-mobile[open] .menu-icon span:nth-child(1) {
+    transform: translateY(calc(0.375rem - 0.875px)) rotate(45deg);
+  }
+
+  .nav-mobile[open] .menu-icon span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .nav-mobile[open] .menu-icon span:nth-child(3) {
+    transform: translateY(calc(-0.375rem + 0.875px)) rotate(-45deg);
+  }
+
+  .nav-mobile[open] .menu-button {
+    border-color: var(--text);
   }
 
   .mobile-panel {
@@ -216,20 +235,24 @@ const contactHref = `/${lang}/#contact`;
     left: 0;
     right: 0;
     top: 100%;
-    padding: var(--s-3) var(--gutter) var(--s-5);
-    background: var(--paper);
+    max-height: calc(100dvh - 4rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: var(--s-2) var(--gutter) var(--s-6);
+    background: var(--bg);
     border-bottom: 1px solid var(--line);
-    box-shadow: 0 16px 24px -16px rgb(14 34 53 / 0.25);
+    box-shadow: var(--shadow-drop);
+    transform-origin: top center;
   }
 
   .nav-mobile[open] .mobile-panel {
-    animation: panel-in 220ms var(--ease-out);
+    animation: panel-in var(--dur-base) var(--ease-out);
   }
 
   @keyframes panel-in {
     from {
       opacity: 0;
-      transform: translateY(-6px);
+      transform: translateY(-8px);
     }
   }
 
@@ -241,15 +264,27 @@ const contactHref = `/${lang}/#contact`;
   .mobile-link {
     display: flex;
     align-items: center;
-    min-height: 3rem;
+    justify-content: space-between;
+    min-height: 3.25rem;
     font-size: var(--text-lg);
-    font-weight: 600;
+    font-weight: var(--w-ui);
     text-decoration: none;
     border-bottom: 1px solid var(--line);
   }
 
+  .mobile-link :global(svg) {
+    width: 1.125rem;
+    height: 1.125rem;
+    color: var(--text-muted);
+  }
+
   .mobile-link[aria-current="page"] {
-    color: var(--teal);
+    color: var(--accent);
+  }
+
+  .mobile-prefs {
+    padding-block: var(--s-5);
+    border-bottom: 1px solid var(--line);
   }
 
   .mobile-cta {

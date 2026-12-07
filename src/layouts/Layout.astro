@@ -102,6 +102,36 @@ const jsonLdGraph = {
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="theme-color" content="#f4f6f4" />
+		<meta name="color-scheme" content="light dark" />
+		<!-- Theme bootstrap: runs before first paint so there is never a flash
+		     of the wrong theme. Stored choice ("light" | "dark" | "system")
+		     wins; "system" follows the OS. Re-applied to the incoming page on
+		     every client-side navigation (ClientRouter swaps <html> attrs). -->
+		<script is:inline>
+			(function () {
+				var mq = window.matchMedia("(prefers-color-scheme: dark)");
+				function read() {
+					try {
+						var v = localStorage.getItem("theme");
+						if (v === "light" || v === "dark") return v;
+					} catch (e) {}
+					return "system";
+				}
+				function apply(pref, root) {
+					root = root || document.documentElement;
+					pref = pref || read();
+					var dark = pref === "dark" || (pref === "system" && mq.matches);
+					root.setAttribute("data-theme", dark ? "dark" : "light");
+					root.setAttribute("data-theme-pref", pref);
+					var meta = root.querySelector('meta[name="theme-color"]');
+					if (meta) meta.setAttribute("content", dark ? "#0b1826" : "#f4f6f4");
+				}
+				window.__applyTheme = function (pref) { apply(pref); };
+				apply();
+				document.addEventListener("astro:before-swap", function (e) { apply(undefined, e.newDocument.documentElement); });
+				mq.addEventListener("change", function () { if (read() === "system") apply("system"); });
+			})();
+		</script>
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 		<link rel="preload" href="/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin />

@@ -1,0 +1,255 @@
+---
+// Site preferences as one cluster: language and theme, drawn as the same
+// segmented control so they read as a pair. Language segments are plain
+// links to the same page in the other locale (work without JS); theme
+// segments are toggle buttons (aria-pressed) handled by the script below
+// and by the inline theme bootstrap in Layout.astro.
+import Icon from "./Icon.astro";
+import { alternateLangPath, getLangFromUrl, useTranslations } from "../i18n/utils";
+
+interface Props {
+  /** "compact": header (codes + icons); "full": mobile menu (labels). */
+  variant?: "compact" | "full";
+}
+
+const { variant = "compact" } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const alt = alternateLangPath(Astro.url);
+const here = Astro.url.pathname;
+
+const langs = [
+  { code: "es", name: "Español", href: lang === "es" ? here : alt.href },
+  { code: "en", name: "English", href: lang === "en" ? here : alt.href },
+] as const;
+
+const themes = [
+  { value: "light", icon: "sun", label: t("theme_light") },
+  { value: "system", icon: "monitor", label: t("theme_system") },
+  { value: "dark", icon: "moon", label: t("theme_dark") },
+] as const;
+const full = variant === "full";
+---
+
+<div class:list={["prefs", `prefs--${variant}`]}>
+  <div class="pref">
+    {full && <span class="pref-label" id={`lang-label-${variant}`}>{t("pref_language")}</span>}
+    <nav
+      class="seg seg-lang"
+      aria-label={full ? undefined : t("pref_language")}
+      aria-labelledby={full ? `lang-label-${variant}` : undefined}
+    >
+      {langs.map((l) => (
+        <a
+          href={l.href}
+          hreflang={l.code}
+          lang={l.code}
+          class="seg-item"
+          aria-current={l.code === lang ? "true" : undefined}
+          title={full ? undefined : l.name}
+        >
+          {full ? l.name : <>{l.code.toUpperCase()}<span class="visually-hidden"> ({l.name})</span></>}
+        </a>
+      ))}
+    </nav>
+  </div>
+
+  <div class="pref">
+    {full && <span class="pref-label" id={`theme-label-${variant}`}>{t("pref_theme")}</span>}
+    <div
+      class="seg seg-theme"
+      role="group"
+      aria-label={full ? undefined : t("pref_theme")}
+      aria-labelledby={full ? `theme-label-${variant}` : undefined}
+      data-theme-switch
+    >
+      <span class="seg-thumb" aria-hidden="true"></span>
+      {themes.map((th) => (
+        <button
+          type="button"
+          class="seg-item"
+          data-theme-value={th.value}
+          aria-pressed="false"
+          aria-label={full ? undefined : th.label}
+          title={full ? undefined : th.label}
+        >
+          <Icon name={th.icon} />
+          {full && <span>{th.label}</span>}
+        </button>
+      ))}
+    </div>
+  </div>
+</div>
+
+<style>
+  .prefs {
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+  }
+
+  .prefs--full {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--s-4);
+  }
+
+  .pref {
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+  }
+
+  .prefs--full .pref {
+    justify-content: space-between;
+  }
+
+  .pref-label {
+    font-size: var(--text-sm);
+    font-weight: var(--w-ui);
+    color: var(--text-muted);
+  }
+
+  /* ---------- Segmented control ---------- */
+  .seg {
+    position: relative;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    padding: 3px;
+    border-radius: var(--radius-pill);
+    background: var(--control-track);
+  }
+
+  .seg-item {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--s-1);
+    min-width: 2.25rem;
+    min-height: 2rem;
+    padding: 0 var(--s-2);
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--text-muted);
+    font-size: var(--text-xs);
+    font-weight: var(--w-ui);
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      color var(--dur-fast) ease,
+      transform var(--dur-press) var(--ease-out);
+  }
+
+  .seg-item:active {
+    transform: scale(0.94);
+  }
+
+  .seg-item :global(svg) {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .prefs--full .seg-item {
+    min-height: 2.5rem;
+    padding: 0 var(--s-3);
+    font-size: var(--text-sm);
+    letter-spacing: 0;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .seg-item:hover {
+      color: var(--text);
+    }
+  }
+
+  /* language: the current locale carries the thumb */
+  .seg-lang .seg-item[aria-current="true"] {
+    background: var(--control-thumb);
+    box-shadow: var(--shadow-thumb);
+    color: var(--text);
+  }
+
+  /* theme: one thumb that slides between the three options. Its position
+     comes from <html data-theme-pref>, which the head script sets before
+     first paint, so it never jumps on load. */
+  .seg-thumb {
+    position: absolute;
+    z-index: 0;
+    top: 3px;
+    bottom: 3px;
+    left: 3px;
+    width: calc((100% - 6px) / 3);
+    border-radius: var(--radius-pill);
+    background: var(--control-thumb);
+    box-shadow: var(--shadow-thumb);
+    transform: translateX(100%);
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+
+  :global(html[data-theme-pref="light"]) .seg-thumb {
+    transform: translateX(0);
+  }
+
+  :global(html[data-theme-pref="dark"]) .seg-thumb {
+    transform: translateX(200%);
+  }
+
+  :global(html[data-theme-pref="light"]) [data-theme-value="light"],
+  :global(html[data-theme-pref="system"]) [data-theme-value="system"],
+  :global(html[data-theme-pref="dark"]) [data-theme-value="dark"],
+  :global(html:not([data-theme-pref])) [data-theme-value="system"] {
+    color: var(--text);
+  }
+
+  /* Without JavaScript the theme follows the OS and can't be switched,
+     so the control is hidden (visibility keeps its space: no shift). */
+  :global(html:not([data-theme-pref])) .seg-theme {
+    visibility: hidden;
+  }
+</style>
+
+<script>
+  type Pref = "light" | "dark" | "system";
+
+  function sync() {
+    const pref = (document.documentElement.dataset.themePref as Pref) || "system";
+    document.querySelectorAll<HTMLButtonElement>("[data-theme-value]").forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(btn.dataset.themeValue === pref));
+    });
+  }
+
+  function choose(pref: Pref) {
+    try {
+      localStorage.setItem("theme", pref);
+    } catch {
+      /* storage blocked: the choice still applies to this page view */
+    }
+    const apply = () => {
+      (window as unknown as { __applyTheme?: (p?: Pref) => void }).__applyTheme?.(pref);
+      sync();
+    };
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const doc = document as Document & {
+      startViewTransition?: (cb: () => void) => { finished: Promise<void> };
+    };
+    // A short cross-fade between themes where supported; instant otherwise.
+    if (!doc.startViewTransition || reduce) return apply();
+    const root = document.documentElement;
+    root.setAttribute("data-theme-switching", "");
+    doc
+      .startViewTransition(apply)
+      .finished.finally(() => root.removeAttribute("data-theme-switching"));
+  }
+
+  document.addEventListener("astro:page-load", () => {
+    sync();
+    document.querySelectorAll<HTMLButtonElement>("[data-theme-value]").forEach((btn) => {
+      btn.addEventListener("click", () => choose(btn.dataset.themeValue as Pref));
+    });
+  });
+</script>

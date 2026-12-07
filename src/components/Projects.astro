@@ -34,7 +34,7 @@ const items = projects.map((p) => ({
           <ProjectCover slug={project.slug} tags={project.tags} domain={project.domain} />
           <div class="card-body">
             <h3 class="card-title" transition:name={`project-title-${project.slug}`}>
-              <a href={`/${lang}/projects/${project.slug}`} class="card-link">{project.title}</a>
+              <a href={`/${lang}/projects/${project.slug}`} class="card-link draw-underline">{project.title}</a>
             </h3>
             <p class="card-text">{project.summary}</p>
             <p class="visually-hidden">
@@ -115,18 +115,9 @@ const items = projects.map((p) => ({
 
   .card-title {
     font-size: var(--text-lg);
-    font-stretch: 106%;
+    font-stretch: var(--stretch-heading);
     line-height: 1.2;
     letter-spacing: -0.015em;
-  }
-
-  .card-link {
-    text-decoration: none;
-    background-image: linear-gradient(var(--teal), var(--teal));
-    background-size: 0% 1.5px;
-    background-repeat: no-repeat;
-    background-position: 0 100%;
-    transition: background-size 280ms var(--ease-out), color 160ms ease;
   }
 
   /* The whole card is the click target; the title link stays the single
@@ -143,14 +134,14 @@ const items = projects.map((p) => ({
   }
 
   .card-link:focus-visible::after {
-    outline: 2px solid var(--teal);
+    outline: 2px solid var(--accent);
     outline-offset: 6px;
   }
 
   .card-text {
-    color: var(--muted);
+    color: var(--text-muted);
     font-size: var(--text-sm);
-    line-height: 1.55;
+    line-height: var(--lh-small);
     max-width: 48ch;
   }
 
@@ -184,7 +175,7 @@ const items = projects.map((p) => ({
 
   @media (hover: hover) and (pointer: fine) {
     .card:hover .card-link {
-      color: var(--teal);
+      color: var(--accent);
       background-size: 100% 1.5px;
     }
 
@@ -194,7 +185,7 @@ const items = projects.map((p) => ({
     }
 
     .card :global(.cover-nodes) {
-      transition: transform 320ms var(--ease-out);
+      transition: transform var(--dur-slow) var(--ease-out);
     }
 
     .card:hover :global(.cover-layer:nth-child(2) .cover-nodes) {

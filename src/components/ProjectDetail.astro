@@ -51,7 +51,7 @@ const next = index >= 0 ? neighbour(index + 1) : null;
 
       <div class="detail-head">
         <div class="detail-copy">
-          <h1 class="detail-title" transition:name={`project-title-${meta.slug}`}>{title}</h1>
+          <h1 class="detail-title statement" transition:name={`project-title-${meta.slug}`}>{title}</h1>
           <dl class="detail-meta">
             <dt>{t("project_detail_domain_label")}</dt>
             <dd>{domain}</dd>
@@ -79,7 +79,7 @@ const next = index >= 0 ? neighbour(index + 1) : null;
         </dl>
       </section>
 
-      <aside class="detail-cta on-ink" aria-labelledby="cta-title">
+      <aside class="detail-cta on-field" aria-labelledby="cta-title">
         <h2 id="cta-title" class="detail-h2">{t("project_detail_cta_title")}</h2>
         <a class="btn btn-primary" href={`/${lang}/#contact`}>{t("project_detail_cta_button")}</a>
       </aside>
@@ -88,13 +88,13 @@ const next = index >= 0 ? neighbour(index + 1) : null;
         {prev && (
           <a class="pager-link" href={prev.href} rel="prev">
             <span class="pager-dir"><Icon name="arrow-left" />{t("project_detail_prev")}</span>
-            <span class="pager-title">{prev.title}</span>
+            <span class="pager-title draw-underline">{prev.title}</span>
           </a>
         )}
         {next && (
           <a class="pager-link pager-next" href={next.href} rel="next">
             <span class="pager-dir">{t("project_detail_next")}<Icon name="arrow-right" /></span>
-            <span class="pager-title">{next.title}</span>
+            <span class="pager-title draw-underline">{next.title}</span>
           </a>
         )}
       </nav>
@@ -127,10 +127,6 @@ const next = index >= 0 ? neighbour(index + 1) : null;
   }
 
   .detail-title {
-    font-size: var(--text-3xl);
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    line-height: 1.02;
     margin-bottom: var(--s-5);
   }
 
@@ -142,7 +138,7 @@ const next = index >= 0 ? neighbour(index + 1) : null;
   }
 
   .detail-meta dt {
-    color: var(--muted);
+    color: var(--text-muted);
   }
 
   .detail-meta dt::after {
@@ -150,19 +146,19 @@ const next = index >= 0 ? neighbour(index + 1) : null;
   }
 
   .detail-meta dd {
-    font-weight: 650;
+    font-weight: var(--w-ui);
   }
 
   .detail-lead {
     font-size: clamp(var(--text-md), 1rem + 0.4vw, var(--text-lg));
     line-height: 1.6;
-    color: var(--muted);
+    color: var(--text-muted);
     max-width: 38rem;
   }
 
   .detail-h2 {
     font-size: var(--text-xl);
-    margin-bottom: var(--s-5);
+    margin-bottom: var(--head-gap);
   }
 
   .detail-stack {
@@ -170,7 +166,7 @@ const next = index >= 0 ? neighbour(index + 1) : null;
   }
 
   .stack-list {
-    border-top: 1.5px solid var(--ink);
+    border-top: 1.5px solid var(--rule);
   }
 
   .stack-row {
@@ -189,7 +185,7 @@ const next = index >= 0 ? neighbour(index + 1) : null;
   }
 
   .stack-row dt {
-    font-weight: 700;
+    font-weight: var(--w-heading);
   }
 
   .stack-row ul {
@@ -198,7 +194,7 @@ const next = index >= 0 ? neighbour(index + 1) : null;
     gap: var(--s-2) var(--s-5);
     list-style: none;
     padding: 0;
-    color: var(--muted);
+    color: var(--text-muted);
   }
 
   .detail-cta {
@@ -248,8 +244,8 @@ const next = index >= 0 ? neighbour(index + 1) : null;
     align-items: center;
     gap: var(--s-2);
     font-size: var(--text-xs);
-    font-weight: 600;
-    color: var(--muted);
+    font-weight: var(--w-ui);
+    color: var(--text-muted);
   }
 
   .pager-dir :global(svg) {
@@ -258,15 +254,20 @@ const next = index >= 0 ? neighbour(index + 1) : null;
   }
 
   .pager-title {
-    font-weight: 700;
-    font-stretch: 106%;
+    justify-self: start;
+    font-weight: var(--w-heading);
+    font-stretch: var(--stretch-heading);
     line-height: 1.3;
-    transition: color 160ms ease;
+  }
+
+  .pager-next .pager-title {
+    justify-self: end;
   }
 
   @media (hover: hover) and (pointer: fine) {
     .pager-link:hover .pager-title {
-      color: var(--teal);
+      color: var(--accent);
+      background-size: 100% 1.5px;
     }
   }
 
@@ -282,6 +283,6 @@ const next = index >= 0 ? neighbour(index + 1) : null;
   }
 
   .not-found p {
-    color: var(--muted);
+    color: var(--text-muted);
   }
 </style>
